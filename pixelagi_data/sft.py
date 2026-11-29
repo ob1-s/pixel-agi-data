@@ -59,22 +59,53 @@ def decode_palette_rows(encoding: dict) -> Image.Image:
     return image
 
 
+class OccupancySampler:
+    """Fast foreground-biased region sampler using an alpha summed-area table.
+
+    Created once per source image; each sampled patch takes O(1) occupancy
+    queries instead of repeatedly scanning mostly transparent regions.
+    """
+    def __init__(self, image: Image.Image):
+        self.width, self.height = image.size
+        alpha = image.getchannel("A")
+        raw = alpha.tobytes()
+        self.occupied = [(i % self.width, i // self.width) for i,a in enumerate(raw) if a]
+        stride = self.width + 1
+        self.prefix = [0] * (stride * (self.height + 1))
+        for y in range(self.height):
+            acc = 0
+            for x in range(self.width):
+                acc += bool(raw[y*self.width + x])
+                self.prefix[(y+1)*stride + x+1] = self.prefix[y*stride+x+1] + acc
+
+    def density(self, x: int, y: int, size: int) -> int:
+        p = self.prefix; w = self.width + 1
+        return p[(y+size)*w+x+size] - p[y*w+x+size] - p[(y+size)*w+x] + p[y*w+x]
+
+    def choose(self, patch: int, rng: random.Random):
+        if not self.occupied:
+            return None
+        size = min(patch, self.width, self.height)
+        # At least 25% of the local patch should contain actual artwork.
+        threshold = max(2, math.ceil(.25 * size * size))
+        best = (0, None)
+        for _ in range(32):
+            cx,cy = self.occupied[rng.randrange(len(self.occupied))]
+            x = max(0, min(self.width-size, cx-rng.randrange(size)))
+            y = max(0, min(self.height-size, cy-rng.randrange(size)))
+            count = self.density(x,y,size)
+            if count >= threshold:
+                return x,y,x+size,y+size
+            if count > best[0]:
+                best = count,(x,y,x+size,y+size)
+        # Truly filamentary sprites get a best-effort fallback, but avoid
+        # generating patches that are almost entirely transparent.
+        return best[1] if best[0] >= max(2, math.ceil(.12*size*size)) else None
+
+
 def choose_bbox(image: Image.Image, patch: int, rng: random.Random):
-    """Bias patches towards visible content, without selecting only identical centers."""
-    alpha = image.getchannel("A")
-    bounds = alpha.getbbox()
-    if bounds is None:
-        return None
-    size = min(patch, image.width, image.height)
-    px = alpha.load()
-    for _ in range(40):
-        cx = rng.randrange(bounds[0], bounds[2])
-        cy = rng.randrange(bounds[1], bounds[3])
-        x = max(0, min(image.width-size, cx - rng.randrange(size)))
-        y = max(0, min(image.height-size, cy - rng.randrange(size)))
-        if sum(px[xx, yy] > 0 for yy in range(y, y+size) for xx in range(x, x+size)) >= max(2, size // 3):
-            return x, y, x+size, y+size
-    return None
+    """Convenience entrypoint; prefer one persistent sampler per image."""
+    return OccupancySampler(image).choose(patch, rng)
 
 
 def damage(image: Image.Image, bbox: tuple[int,int,int,int], mode: str, salt: int):
@@ -144,6 +175,7 @@ def build_sft(root: Path, manifest: Path, out: Path, *, per_image: int = 16,
             if image.getchannel("A").getbbox() is None:
                 continue
             seen = set()  # Eliminate identical (mode, bbox) within each source.
+            sampler = OccupancySampler(image)
             attempts = 0
             emitted = 0
             rng = random.Random(_seed(seed + "/" + item["id"]))
@@ -152,7 +184,7 @@ def build_sft(root: Path, manifest: Path, out: Path, *, per_image: int = 16,
                     break
                 attempts += 1
                 patch = patch_sizes[rng.randrange(len(patch_sizes))]
-                bbox = choose_bbox(image, patch, rng)
+                bbox = sampler.choose(patch, rng)
                 if bbox is None:
                     break
                 mode = TASK_MODES[rng.randrange(len(TASK_MODES))]
