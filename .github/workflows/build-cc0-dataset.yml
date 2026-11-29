@@ -4,9 +4,14 @@ on:
     inputs:
       max_units:
         type: choice
-        options: ['4', '16', '32']
+        options: ['4', '16', '32', '128', '499']
         default: '32'
         description: 'How many pinned-source Duelyst units to fetch'
+      catalog:
+        type: choice
+        options: ['seed', 'expanded']
+        default: 'seed'
+        description: '32-unit curated seed or larger 499-unit pinned catalog'
 jobs:
   fetch-and-export:
     runs-on: ubuntu-latest
@@ -19,12 +24,17 @@ jobs:
         with:
           python-version: '3.11'
       - run: python -m pip install -e .
-      - run: pixelagi-data ingest-duelyst --max-units ${{ inputs.max_units }}
+      - run: |
+          if [ "${{ inputs.catalog }}" = "expanded" ]; then
+            pixelagi-data ingest-duelyst --catalog registry/duelyst_catalog_v1.json --max-units ${{ inputs.max_units }}
+          else
+            pixelagi-data ingest-duelyst --max-units ${{ inputs.max_units }}
+          fi
       - run: pixelagi-data make-tasks --manifest data/manifest.jsonl
       - run: pixelagi-data preview --manifest data/manifest.jsonl --output data/contact.png
       - uses: actions/upload-artifact@v4
         with:
-          name: pixelagi-cc0-duelyst-${{ inputs.max_units }}-units
+          name: pixelagi-cc0-duelyst-${{ inputs.catalog }}-${{ inputs.max_units }}-units
           path: data/
           if-no-files-found: error
           retention-days: 14
