@@ -19,7 +19,7 @@ jobs:
         run: python -m pip install -e .
       - name: Collect original human-made frames, pinned source
         run: pixelagi-data ingest-duelyst --catalog registry/duelyst_catalog_v1.json --max-units 128 --per-action 2 --max-per-unit 8
-      - name: Build image-conditioned SFT data (no duplicated image storage)
+      - name: Build image-conditioned SFT data (density-balanced region sampling)
         run: |
           pixelagi-data make-sft --manifest data/manifest.jsonl --split train --per-image 16 --shard-size 10000
           pixelagi-data make-sft --manifest data/manifest.jsonl --split val --per-image 16 --shard-size 10000
