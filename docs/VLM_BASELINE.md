@@ -56,3 +56,19 @@ Alpha occupancy alone treats an entirely opaque, flat-color sky as maximally inf
 ## TRL compatibility
 
 Hugging Face TRL's documented VLM dataset format requires top-level `images` (a list of PIL images) alongside conversational `messages` containing `{"type":"image"}` placeholders, **not** embedded PIL objects within the message content. `chat_sft_example` follows this convention. Use `SFTConfig(max_length=None)` to avoid truncating image tokens. This adapter is offline-unit-tested; the Qwen/GPU trainer itself has not yet been executed.
+
+## Optional single-GPU LoRA trainer (baseline only)
+
+The optional launcher `scripts/train_qwen_vlm.py` creates TRL `prompt`/`completion` conversations with two PIL images per example. Training is **completion-only**, so the model learns the JSON action rather than simply reproducing the user prompt. It defaults to the 0.8B instruction model and 512 records for a cheap first SFT sanity check. The GPU path uses LoRA; its learning rate and training steps are provisional, not tuned results.
+
+```bash
+pip install -e .
+python scripts/train_qwen_vlm.py --root /path/to/artifact-root --dry-run
+
+# Requires a CUDA GPU + separately installed modern compatible libraries:
+pip install 'trl>=0.29' 'transformers>=4.57' datasets peft accelerate
+python scripts/train_qwen_vlm.py --root /path/to/artifact-root \
+  --train --model Qwen/Qwen3.5-0.8B --max-train 512 --max-steps 100
+```
+
+Download the expanded corpus artifact and extract its `frames/` and `sft/` entries into `data/multistyle/` inside the specified root first. `--dry-run` has been executed against the actual artifact; **GPU fine-tuning has not**. Before announcing a model win, run zero-shot and LoRA inference on exactly the same creator-held-out benchmark and submit both sets of actions through `pixelagi-data eval-predictions`.
