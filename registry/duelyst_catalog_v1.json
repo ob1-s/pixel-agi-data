@@ -14,7 +14,8 @@
     "note": "Contents API first listing caps at 1000 entries. This catalog may be incomplete; do not claim full coverage.",
     "seed_count": 32,
     "paired_entries": 499,
-    "license_review": "Original Duelyst game assets CC0; verify any unusual external or contributed asset before broad redistribution."
+    "license_review": "Original Duelyst game assets CC0; verify any unusual external or contributed asset before broad redistribution.",
+    "ordering": "round robin across bosses, factions f1..f6, and neutral; the first N are diversified"
   },
   "units": [
     {
@@ -22,31 +23,7 @@
       "tier": "complex"
     },
     {
-      "id": "boss_chaosknight",
-      "tier": "complex"
-    },
-    {
-      "id": "boss_cindera",
-      "tier": "complex"
-    },
-    {
-      "id": "boss_crystal",
-      "tier": "complex"
-    },
-    {
       "id": "f1_archdeacon",
-      "tier": "character"
-    },
-    {
-      "id": "f1_auroralioness",
-      "tier": "character"
-    },
-    {
-      "id": "f1_backlinearcher",
-      "tier": "character"
-    },
-    {
-      "id": "f1_baastchampion",
       "tier": "character"
     },
     {
@@ -54,31 +31,7 @@
       "tier": "character"
     },
     {
-      "id": "f2_caster",
-      "tier": "character"
-    },
-    {
-      "id": "f2_demononi",
-      "tier": "character"
-    },
-    {
-      "id": "f2_deathphantom",
-      "tier": "character"
-    },
-    {
       "id": "f3_anubis",
-      "tier": "character"
-    },
-    {
-      "id": "f3_allomancer",
-      "tier": "character"
-    },
-    {
-      "id": "f3_aymarahealer",
-      "tier": "character"
-    },
-    {
-      "id": "f3_curseddervish",
       "tier": "character"
     },
     {
@@ -86,31 +39,7 @@
       "tier": "character"
     },
     {
-      "id": "f4_arachne",
-      "tier": "character"
-    },
-    {
-      "id": "f4_arcanedevourer",
-      "tier": "character"
-    },
-    {
-      "id": "f4_bloodbaronette",
-      "tier": "character"
-    },
-    {
       "id": "f5_ankylos",
-      "tier": "character"
-    },
-    {
-      "id": "f5_armada",
-      "tier": "character"
-    },
-    {
-      "id": "f5_brundlbeast",
-      "tier": "character"
-    },
-    {
-      "id": "f5_drogon",
       "tier": "character"
     },
     {
@@ -118,19 +47,39 @@
       "tier": "character"
     },
     {
-      "id": "f6_auroraguardian",
-      "tier": "character"
-    },
-    {
-      "id": "f6_blazingspines",
-      "tier": "character"
-    },
-    {
-      "id": "f6_bloodsurge",
-      "tier": "character"
-    },
-    {
       "id": "neutral_arakiheadhunter",
+      "tier": "character"
+    },
+    {
+      "id": "critter_1",
+      "tier": "character"
+    },
+    {
+      "id": "boss_chaosknight",
+      "tier": "complex"
+    },
+    {
+      "id": "f1_auroralioness",
+      "tier": "character"
+    },
+    {
+      "id": "f2_caster",
+      "tier": "character"
+    },
+    {
+      "id": "f3_allomancer",
+      "tier": "character"
+    },
+    {
+      "id": "f4_arachne",
+      "tier": "character"
+    },
+    {
+      "id": "f5_armada",
+      "tier": "character"
+    },
+    {
+      "id": "f6_auroraguardian",
       "tier": "character"
     },
     {
@@ -138,7 +87,67 @@
       "tier": "character"
     },
     {
+      "id": "critter_2",
+      "tier": "character"
+    },
+    {
+      "id": "boss_cindera",
+      "tier": "complex"
+    },
+    {
+      "id": "f1_backlinearcher",
+      "tier": "character"
+    },
+    {
+      "id": "f2_demononi",
+      "tier": "character"
+    },
+    {
+      "id": "f3_aymarahealer",
+      "tier": "character"
+    },
+    {
+      "id": "f4_arcanedevourer",
+      "tier": "character"
+    },
+    {
+      "id": "f5_brundlbeast",
+      "tier": "character"
+    },
+    {
+      "id": "f6_blazingspines",
+      "tier": "character"
+    },
+    {
       "id": "neutral_alterrexx",
+      "tier": "character"
+    },
+    {
+      "id": "boss_crystal",
+      "tier": "complex"
+    },
+    {
+      "id": "f1_baastchampion",
+      "tier": "character"
+    },
+    {
+      "id": "f2_deathphantom",
+      "tier": "character"
+    },
+    {
+      "id": "f3_curseddervish",
+      "tier": "character"
+    },
+    {
+      "id": "f4_bloodbaronette",
+      "tier": "character"
+    },
+    {
+      "id": "f5_drogon",
+      "tier": "character"
+    },
+    {
+      "id": "f6_bloodsurge",
       "tier": "character"
     },
     {
@@ -150,415 +159,7 @@
       "tier": "complex"
     },
     {
-      "id": "boss_borealjuggernaut",
-      "tier": "complex"
-    },
-    {
-      "id": "boss_candypanda",
-      "tier": "complex"
-    },
-    {
-      "id": "boss_christmas",
-      "tier": "complex"
-    },
-    {
-      "id": "boss_city",
-      "tier": "complex"
-    },
-    {
-      "id": "boss_decepticle",
-      "tier": "complex"
-    },
-    {
-      "id": "boss_decepticlechassis",
-      "tier": "complex"
-    },
-    {
-      "id": "boss_decepticlehelm",
-      "tier": "complex"
-    },
-    {
-      "id": "boss_decepticleprime",
-      "tier": "complex"
-    },
-    {
-      "id": "boss_decepticlesword",
-      "tier": "complex"
-    },
-    {
-      "id": "boss_decepticlewings",
-      "tier": "complex"
-    },
-    {
-      "id": "boss_dissonance",
-      "tier": "complex"
-    },
-    {
-      "id": "boss_emp",
-      "tier": "complex"
-    },
-    {
-      "id": "boss_gol",
-      "tier": "complex"
-    },
-    {
-      "id": "boss_grym",
-      "tier": "complex"
-    },
-    {
-      "id": "boss_harmony",
-      "tier": "complex"
-    },
-    {
-      "id": "boss_invader",
-      "tier": "complex"
-    },
-    {
-      "id": "boss_kane",
-      "tier": "complex"
-    },
-    {
-      "id": "boss_kron",
-      "tier": "complex"
-    },
-    {
-      "id": "boss_legion",
-      "tier": "complex"
-    },
-    {
-      "id": "boss_malyk",
-      "tier": "complex"
-    },
-    {
-      "id": "boss_manaman",
-      "tier": "complex"
-    },
-    {
-      "id": "boss_orias",
-      "tier": "complex"
-    },
-    {
-      "id": "boss_oriasidol",
-      "tier": "complex"
-    },
-    {
-      "id": "boss_paragon",
-      "tier": "complex"
-    },
-    {
-      "id": "boss_protector",
-      "tier": "complex"
-    },
-    {
-      "id": "boss_sandpanther",
-      "tier": "complex"
-    },
-    {
-      "id": "boss_serpenti",
-      "tier": "complex"
-    },
-    {
-      "id": "boss_shadowlord",
-      "tier": "complex"
-    },
-    {
-      "id": "boss_shinkagezendo",
-      "tier": "complex"
-    },
-    {
-      "id": "boss_skurge",
-      "tier": "complex"
-    },
-    {
-      "id": "boss_skyfalltyrant",
-      "tier": "complex"
-    },
-    {
-      "id": "boss_solfist",
-      "tier": "complex"
-    },
-    {
-      "id": "boss_soulstealer",
-      "tier": "complex"
-    },
-    {
-      "id": "boss_spelleater",
-      "tier": "complex"
-    },
-    {
-      "id": "boss_taskmaster",
-      "tier": "complex"
-    },
-    {
-      "id": "boss_treatdemon",
-      "tier": "complex"
-    },
-    {
-      "id": "boss_treatdrake",
-      "tier": "complex"
-    },
-    {
-      "id": "boss_treatoni",
-      "tier": "complex"
-    },
-    {
-      "id": "boss_umbra",
-      "tier": "complex"
-    },
-    {
-      "id": "boss_unhallowed",
-      "tier": "complex"
-    },
-    {
-      "id": "boss_valiant",
-      "tier": "complex"
-    },
-    {
-      "id": "boss_vampire",
-      "tier": "complex"
-    },
-    {
-      "id": "boss_wolfpunch",
-      "tier": "complex"
-    },
-    {
-      "id": "boss_wraith",
-      "tier": "complex"
-    },
-    {
-      "id": "boss_wujin",
-      "tier": "complex"
-    },
-    {
-      "id": "critter_1",
-      "tier": "character"
-    },
-    {
-      "id": "critter_2",
-      "tier": "character"
-    },
-    {
       "id": "f1_3rdgeneral",
-      "tier": "character"
-    },
-    {
-      "id": "f1_altgeneral",
-      "tier": "character"
-    },
-    {
-      "id": "f1_altgeneraltier2",
-      "tier": "character"
-    },
-    {
-      "id": "f1_azuritelion",
-      "tier": "character"
-    },
-    {
-      "id": "f1_bromemk2",
-      "tier": "character"
-    },
-    {
-      "id": "f1_buildcommon",
-      "tier": "character"
-    },
-    {
-      "id": "f1_buildminion",
-      "tier": "character"
-    },
-    {
-      "id": "f1_caliber-o",
-      "tier": "character"
-    },
-    {
-      "id": "f1_caster",
-      "tier": "character"
-    },
-    {
-      "id": "f1_elyxstormblade",
-      "tier": "character"
-    },
-    {
-      "id": "f1_elyxstormblademk2",
-      "tier": "character"
-    },
-    {
-      "id": "f1_excelsious",
-      "tier": "character"
-    },
-    {
-      "id": "f1_fiz",
-      "tier": "character"
-    },
-    {
-      "id": "f1_friendsguard",
-      "tier": "character"
-    },
-    {
-      "id": "f1_general",
-      "tier": "character"
-    },
-    {
-      "id": "f1_general_skinroguelegacy",
-      "tier": "character"
-    },
-    {
-      "id": "f1_grandmasterzir",
-      "tier": "character"
-    },
-    {
-      "id": "f1_groundbreaker",
-      "tier": "character"
-    },
-    {
-      "id": "f1_gryphinox",
-      "tier": "character"
-    },
-    {
-      "id": "f1_invincibuddy",
-      "tier": "character"
-    },
-    {
-      "id": "f1_ironcliffeguardian",
-      "tier": "character"
-    },
-    {
-      "id": "f1_ironcliffemonument",
-      "tier": "character"
-    },
-    {
-      "id": "f1_kaisergladiator",
-      "tier": "character"
-    },
-    {
-      "id": "f1_kingsguard",
-      "tier": "character"
-    },
-    {
-      "id": "f1_leovoyant",
-      "tier": "character"
-    },
-    {
-      "id": "f1_mech",
-      "tier": "character"
-    },
-    {
-      "id": "f1_melee",
-      "tier": "character"
-    },
-    {
-      "id": "f1_peacekeeper",
-      "tier": "character"
-    },
-    {
-      "id": "f1_peacekeeper2",
-      "tier": "character"
-    },
-    {
-      "id": "f1_radiantdragoon",
-      "tier": "character"
-    },
-    {
-      "id": "f1_ranged",
-      "tier": "character"
-    },
-    {
-      "id": "f1_rightfulheir",
-      "tier": "character"
-    },
-    {
-      "id": "f1_scintilla",
-      "tier": "character"
-    },
-    {
-      "id": "f1_shieldforger",
-      "tier": "character"
-    },
-    {
-      "id": "f1_silverguardsquire",
-      "tier": "character"
-    },
-    {
-      "id": "f1_silvermanevanguard",
-      "tier": "character"
-    },
-    {
-      "id": "f1_sinergyunit",
-      "tier": "character"
-    },
-    {
-      "id": "f1_sister",
-      "tier": "character"
-    },
-    {
-      "id": "f1_slo",
-      "tier": "character"
-    },
-    {
-      "id": "f1_solarius",
-      "tier": "character"
-    },
-    {
-      "id": "f1_solpontiff",
-      "tier": "character"
-    },
-    {
-      "id": "f1_special",
-      "tier": "character"
-    },
-    {
-      "id": "f1_spellbladeadept",
-      "tier": "character"
-    },
-    {
-      "id": "f1_sunbreaker",
-      "tier": "character"
-    },
-    {
-      "id": "f1_sunbreakguardian",
-      "tier": "character"
-    },
-    {
-      "id": "f1_sunforgelancer",
-      "tier": "character"
-    },
-    {
-      "id": "f1_sunriser",
-      "tier": "character"
-    },
-    {
-      "id": "f1_sunstonemaiden",
-      "tier": "character"
-    },
-    {
-      "id": "f1_sunstonetemplar",
-      "tier": "character"
-    },
-    {
-      "id": "f1_sunwisp",
-      "tier": "character"
-    },
-    {
-      "id": "f1_support",
-      "tier": "character"
-    },
-    {
-      "id": "f1_tank",
-      "tier": "character"
-    },
-    {
-      "id": "f1_tier2general",
-      "tier": "character"
-    },
-    {
-      "id": "f1_warblade",
-      "tier": "character"
-    },
-    {
-      "id": "f1_windbladecommander",
-      "tier": "character"
-    },
-    {
-      "id": "f1_xylestormblade",
       "tier": "character"
     },
     {
@@ -566,443 +167,7 @@
       "tier": "character"
     },
     {
-      "id": "f2_altgeneral",
-      "tier": "character"
-    },
-    {
-      "id": "f2_altgeneraltier2",
-      "tier": "character"
-    },
-    {
-      "id": "f2_buildcommon",
-      "tier": "character"
-    },
-    {
-      "id": "f2_buildlegendary",
-      "tier": "character"
-    },
-    {
-      "id": "f2_buildminion",
-      "tier": "character"
-    },
-    {
-      "id": "f2_caligrapher",
-      "tier": "character"
-    },
-    {
-      "id": "f2_chakriavatar",
-      "tier": "character"
-    },
-    {
-      "id": "f2_eclipseasura",
-      "tier": "character"
-    },
-    {
-      "id": "f2_eternitypainter",
-      "tier": "character"
-    },
-    {
-      "id": "f2_firewyrm",
-      "tier": "character"
-    },
-    {
-      "id": "f2_flareslinger",
-      "tier": "character"
-    },
-    {
-      "id": "f2_general",
-      "tier": "character"
-    },
-    {
-      "id": "f2_general_skindogehai",
-      "tier": "character"
-    },
-    {
-      "id": "f2_geomancer",
-      "tier": "character"
-    },
-    {
-      "id": "f2_godpalmblacktiger",
-      "tier": "character"
-    },
-    {
-      "id": "f2_grandmasterzendo",
-      "tier": "character"
-    },
-    {
-      "id": "f2_hammonnladeseeker",
-      "tier": "character"
-    },
-    {
-      "id": "f2_heartofthesonghai",
-      "tier": "character"
-    },
-    {
-      "id": "f2_katara",
-      "tier": "character"
-    },
-    {
-      "id": "f2_keshraifanblade",
-      "tier": "character"
-    },
-    {
-      "id": "f2_kibeholder",
-      "tier": "character"
-    },
-    {
-      "id": "f2_kindling",
-      "tier": "character"
-    },
-    {
-      "id": "f2_lanternfox",
-      "tier": "character"
-    },
-    {
-      "id": "f2_mage4winds",
-      "tier": "character"
-    },
-    {
-      "id": "f2_masteroftaikwai",
-      "tier": "character"
-    },
-    {
-      "id": "f2_mech",
-      "tier": "character"
-    },
-    {
-      "id": "f2_melee",
-      "tier": "character"
-    },
-    {
-      "id": "f2_ogremonk02",
-      "tier": "character"
-    },
-    {
-      "id": "f2_onnabugeisha",
-      "tier": "character"
-    },
-    {
-      "id": "f2_onyxjaguar",
-      "tier": "character"
-    },
-    {
-      "id": "f2_orizuru",
-      "tier": "character"
-    },
-    {
-      "id": "f2_pandabear",
-      "tier": "character"
-    },
-    {
-      "id": "f2_pandabear02",
-      "tier": "character"
-    },
-    {
-      "id": "f2_panddo",
-      "tier": "character"
-    },
-    {
-      "id": "f2_paperdropper",
-      "tier": "character"
-    },
-    {
-      "id": "f2_ranged",
-      "tier": "character"
-    },
-    {
-      "id": "f2_seenoevil",
-      "tier": "character"
-    },
-    {
-      "id": "f2_sekitori",
-      "tier": "character"
-    },
-    {
-      "id": "f2_sepukku",
-      "tier": "character"
-    },
-    {
-      "id": "f2_shidaimk2",
-      "tier": "character"
-    },
-    {
-      "id": "f2_sister",
-      "tier": "character"
-    },
-    {
-      "id": "f2_songhaisentinel",
-      "tier": "character"
-    },
-    {
-      "id": "f2_sparrowhawk",
-      "tier": "character"
-    },
-    {
-      "id": "f2_special",
-      "tier": "character"
-    },
-    {
-      "id": "f2_spellthief",
-      "tier": "character"
-    },
-    {
-      "id": "f2_stormkage",
-      "tier": "character"
-    },
-    {
-      "id": "f2_supekuta",
-      "tier": "character"
-    },
-    {
-      "id": "f2_support",
-      "tier": "character"
-    },
-    {
-      "id": "f2_synergyunit",
-      "tier": "character"
-    },
-    {
-      "id": "f2_tank",
-      "tier": "character"
-    },
-    {
-      "id": "f2_tier2general",
-      "tier": "character"
-    },
-    {
-      "id": "f2_twilightfox",
-      "tier": "character"
-    },
-    {
-      "id": "f2_xho",
-      "tier": "character"
-    },
-    {
       "id": "f3_3rdgeneral",
-      "tier": "character"
-    },
-    {
-      "id": "f3_altgeneral",
-      "tier": "character"
-    },
-    {
-      "id": "f3_altgeneraltier2",
-      "tier": "character"
-    },
-    {
-      "id": "f3_badlandsscout",
-      "tier": "character"
-    },
-    {
-      "id": "f3_bobble",
-      "tier": "character"
-    },
-    {
-      "id": "f3_buildcommon",
-      "tier": "character"
-    },
-    {
-      "id": "f3_buildminion",
-      "tier": "character"
-    },
-    {
-      "id": "f3_ciphyronmk2",
-      "tier": "character"
-    },
-    {
-      "id": "f3_deathobelysk",
-      "tier": "character"
-    },
-    {
-      "id": "f3_dervish",
-      "tier": "character"
-    },
-    {
-      "id": "f3_desertspirit",
-      "tier": "character"
-    },
-    {
-      "id": "f3_dreamshaper",
-      "tier": "character"
-    },
-    {
-      "id": "f3_dunecaster",
-      "tier": "character"
-    },
-    {
-      "id": "f3_duskweaver",
-      "tier": "character"
-    },
-    {
-      "id": "f3_endlessobelysk",
-      "tier": "character"
-    },
-    {
-      "id": "f3_eurus",
-      "tier": "character"
-    },
-    {
-      "id": "f3_falcius",
-      "tier": "character"
-    },
-    {
-      "id": "f3_general",
-      "tier": "character"
-    },
-    {
-      "id": "f3_glassmirage",
-      "tier": "character"
-    },
-    {
-      "id": "f3_grandmasternoshrak",
-      "tier": "character"
-    },
-    {
-      "id": "f3_incinera",
-      "tier": "character"
-    },
-    {
-      "id": "f3_insightcaster",
-      "tier": "character"
-    },
-    {
-      "id": "f3_irondervish",
-      "tier": "character"
-    },
-    {
-      "id": "f3_ishtarhunter",
-      "tier": "character"
-    },
-    {
-      "id": "f3_keeperofages",
-      "tier": "character"
-    },
-    {
-      "id": "f3_lavastormobelysk",
-      "tier": "character"
-    },
-    {
-      "id": "f3_mech",
-      "tier": "character"
-    },
-    {
-      "id": "f3_miniscarab",
-      "tier": "character"
-    },
-    {
-      "id": "f3_nimbus",
-      "tier": "character"
-    },
-    {
-      "id": "f3_obelyskduskwind",
-      "tier": "character"
-    },
-    {
-      "id": "f3_obelyskgoldenflame",
-      "tier": "character"
-    },
-    {
-      "id": "f3_obelyskredsand",
-      "tier": "character"
-    },
-    {
-      "id": "f3_onyxpantheran",
-      "tier": "character"
-    },
-    {
-      "id": "f3_orbweaver",
-      "tier": "character"
-    },
-    {
-      "id": "f3_palacetrinketeer",
-      "tier": "character"
-    },
-    {
-      "id": "f3_pax",
-      "tier": "character"
-    },
-    {
-      "id": "f3_plague_totem",
-      "tier": "character"
-    },
-    {
-      "id": "f3_pyromancer",
-      "tier": "character"
-    },
-    {
-      "id": "f3_rae",
-      "tier": "character"
-    },
-    {
-      "id": "f3_rehorah",
-      "tier": "character"
-    },
-    {
-      "id": "f3_sakkak",
-      "tier": "character"
-    },
-    {
-      "id": "f3_sandhowler",
-      "tier": "character"
-    },
-    {
-      "id": "f3_scarabtera",
-      "tier": "character"
-    },
-    {
-      "id": "f3_sinergyunit",
-      "tier": "character"
-    },
-    {
-      "id": "f3_sirocco",
-      "tier": "character"
-    },
-    {
-      "id": "f3_sister",
-      "tier": "character"
-    },
-    {
-      "id": "f3_starfirescarab",
-      "tier": "character"
-    },
-    {
-      "id": "f3_tier2general",
-      "tier": "character"
-    },
-    {
-      "id": "f3_trifectaperfecta",
-      "tier": "character"
-    },
-    {
-      "id": "f3_windgiver",
-      "tier": "character"
-    },
-    {
-      "id": "f3_windshriek",
-      "tier": "character"
-    },
-    {
-      "id": "f3_windslicer",
-      "tier": "character"
-    },
-    {
-      "id": "f3_windstriker",
-      "tier": "character"
-    },
-    {
-      "id": "f3_zephyr",
-      "tier": "character"
-    },
-    {
-      "id": "f3_zirixfestive",
-      "tier": "character"
-    },
-    {
-      "id": "f3_zodiac",
-      "tier": "character"
-    },
-    {
-      "id": "f3_zodiac02",
       "tier": "character"
     },
     {
@@ -1010,435 +175,7 @@
       "tier": "character"
     },
     {
-      "id": "f4_abyssiansentinel",
-      "tier": "character"
-    },
-    {
-      "id": "f4_altgeneral",
-      "tier": "character"
-    },
-    {
-      "id": "f4_altgeneraltier2",
-      "tier": "character"
-    },
-    {
-      "id": "f4_blacksolus",
-      "tier": "character"
-    },
-    {
-      "id": "f4_bloodmoon",
-      "tier": "character"
-    },
-    {
-      "id": "f4_buildcommon",
-      "tier": "character"
-    },
-    {
-      "id": "f4_buildlegendary",
-      "tier": "character"
-    },
-    {
-      "id": "f4_buildminion",
-      "tier": "character"
-    },
-    {
-      "id": "f4_crawler",
-      "tier": "character"
-    },
-    {
-      "id": "f4_creepmangler",
-      "tier": "character"
-    },
-    {
-      "id": "f4_creepydemon",
-      "tier": "character"
-    },
-    {
-      "id": "f4_daemondeep",
-      "tier": "character"
-    },
-    {
-      "id": "f4_daemongate",
-      "tier": "character"
-    },
-    {
-      "id": "f4_daemonvoid",
-      "tier": "character"
-    },
-    {
-      "id": "f4_darkspine",
-      "tier": "character"
-    },
-    {
-      "id": "f4_deathknell",
-      "tier": "character"
-    },
-    {
-      "id": "f4_demonofeternity",
-      "tier": "character"
-    },
-    {
-      "id": "f4_desolater",
-      "tier": "character"
-    },
-    {
-      "id": "f4_engulfingshadow",
-      "tier": "character"
-    },
-    {
-      "id": "f4_fallenaspect",
-      "tier": "character"
-    },
-    {
-      "id": "f4_furosa",
-      "tier": "character"
-    },
-    {
-      "id": "f4_general",
-      "tier": "character"
-    },
-    {
-      "id": "f4_gloomchaser",
-      "tier": "character"
-    },
-    {
-      "id": "f4_gor",
-      "tier": "character"
-    },
-    {
-      "id": "f4_grandmastervariax",
-      "tier": "character"
-    },
-    {
-      "id": "f4_horror",
-      "tier": "character"
-    },
-    {
-      "id": "f4_horrorburster",
-      "tier": "character"
-    },
-    {
-      "id": "f4_husk",
-      "tier": "character"
-    },
-    {
-      "id": "f4_juggernaut",
-      "tier": "character"
-    },
-    {
-      "id": "f4_klaxon",
-      "tier": "character"
-    },
-    {
-      "id": "f4_limbodweller",
-      "tier": "character"
-    },
-    {
-      "id": "f4_maehvmk2",
-      "tier": "character"
-    },
-    {
-      "id": "f4_mech",
-      "tier": "character"
-    },
-    {
-      "id": "f4_megafiend",
-      "tier": "character"
-    },
-    {
-      "id": "f4_miniminion",
-      "tier": "character"
-    },
-    {
-      "id": "f4_mistressofcommands",
-      "tier": "character"
-    },
-    {
-      "id": "f4_moonrider",
-      "tier": "character"
-    },
-    {
-      "id": "f4_nightfiend",
-      "tier": "character"
-    },
-    {
-      "id": "f4_nightsorrow",
-      "tier": "character"
-    },
-    {
-      "id": "f4_nocturn",
-      "tier": "character"
-    },
-    {
-      "id": "f4_ooz",
-      "tier": "character"
-    },
-    {
-      "id": "f4_phantasm",
-      "tier": "character"
-    },
-    {
-      "id": "f4_pitstrider",
-      "tier": "character"
-    },
-    {
-      "id": "f4_plaguedr",
-      "tier": "character"
-    },
-    {
-      "id": "f4_reaperninemoons",
-      "tier": "character"
-    },
-    {
-      "id": "f4_remora",
-      "tier": "character"
-    },
-    {
-      "id": "f4_shadowdancer",
-      "tier": "character"
-    },
-    {
-      "id": "f4_sinergyunit",
-      "tier": "character"
-    },
-    {
-      "id": "f4_siren",
-      "tier": "character"
-    },
-    {
-      "id": "f4_sister",
-      "tier": "character"
-    },
-    {
-      "id": "f4_skullcaster",
-      "tier": "character"
-    },
-    {
-      "id": "f4_tier2general",
-      "tier": "character"
-    },
-    {
-      "id": "f4_underworldbrute",
-      "tier": "character"
-    },
-    {
       "id": "f5_3rdgeneral",
-      "tier": "character"
-    },
-    {
-      "id": "f5_altgeneral",
-      "tier": "character"
-    },
-    {
-      "id": "f5_altgeneraltier2",
-      "tier": "character"
-    },
-    {
-      "id": "f5_buildcommon",
-      "tier": "character"
-    },
-    {
-      "id": "f5_buildminion",
-      "tier": "character"
-    },
-    {
-      "id": "f5_catalystquillbeast",
-      "tier": "character"
-    },
-    {
-      "id": "f5_dreadnaught",
-      "tier": "character"
-    },
-    {
-      "id": "f5_earthwalker",
-      "tier": "character"
-    },
-    {
-      "id": "f5_egg",
-      "tier": "character"
-    },
-    {
-      "id": "f5_firebreather",
-      "tier": "character"
-    },
-    {
-      "id": "f5_flumposaur",
-      "tier": "character"
-    },
-    {
-      "id": "f5_general",
-      "tier": "character"
-    },
-    {
-      "id": "f5_genesis",
-      "tier": "character"
-    },
-    {
-      "id": "f5_gibblegup",
-      "tier": "character"
-    },
-    {
-      "id": "f5_grandmasterkraigon",
-      "tier": "character"
-    },
-    {
-      "id": "f5_grimrock",
-      "tier": "character"
-    },
-    {
-      "id": "f5_gro",
-      "tier": "character"
-    },
-    {
-      "id": "f5_juggernaut",
-      "tier": "character"
-    },
-    {
-      "id": "f5_kolossus",
-      "tier": "character"
-    },
-    {
-      "id": "f5_kujata",
-      "tier": "character"
-    },
-    {
-      "id": "f5_lavalasher",
-      "tier": "character"
-    },
-    {
-      "id": "f5_magma",
-      "tier": "character"
-    },
-    {
-      "id": "f5_mandrake",
-      "tier": "character"
-    },
-    {
-      "id": "f5_mankatorwarbeast",
-      "tier": "character"
-    },
-    {
-      "id": "f5_mech",
-      "tier": "character"
-    },
-    {
-      "id": "f5_megabrontodon",
-      "tier": "character"
-    },
-    {
-      "id": "f5_minibeast",
-      "tier": "character"
-    },
-    {
-      "id": "f5_molokihuntress",
-      "tier": "character"
-    },
-    {
-      "id": "f5_mythronquest",
-      "tier": "character"
-    },
-    {
-      "id": "f5_omniseer",
-      "tier": "character"
-    },
-    {
-      "id": "f5_orphanoftheaspect",
-      "tier": "character"
-    },
-    {
-      "id": "f5_oxalaia",
-      "tier": "character"
-    },
-    {
-      "id": "f5_primordialgazer",
-      "tier": "character"
-    },
-    {
-      "id": "f5_pteryx",
-      "tier": "character"
-    },
-    {
-      "id": "f5_ragebinder",
-      "tier": "character"
-    },
-    {
-      "id": "f5_ragnoramk2",
-      "tier": "character"
-    },
-    {
-      "id": "f5_rancour",
-      "tier": "character"
-    },
-    {
-      "id": "f5_rex",
-      "tier": "character"
-    },
-    {
-      "id": "f5_silitharelder",
-      "tier": "character"
-    },
-    {
-      "id": "f5_silitharveteran",
-      "tier": "character"
-    },
-    {
-      "id": "f5_silitharyoung",
-      "tier": "character"
-    },
-    {
-      "id": "f5_sinergyunit",
-      "tier": "character"
-    },
-    {
-      "id": "f5_sister",
-      "tier": "character"
-    },
-    {
-      "id": "f5_spiritharvester",
-      "tier": "character"
-    },
-    {
-      "id": "f5_support",
-      "tier": "character"
-    },
-    {
-      "id": "f5_tank",
-      "tier": "character"
-    },
-    {
-      "id": "f5_thraex",
-      "tier": "character"
-    },
-    {
-      "id": "f5_tier2general",
-      "tier": "character"
-    },
-    {
-      "id": "f5_unstableflump",
-      "tier": "character"
-    },
-    {
-      "id": "f5_unstableleviathan",
-      "tier": "character"
-    },
-    {
-      "id": "f5_upgradizon",
-      "tier": "character"
-    },
-    {
-      "id": "f5_valknu",
-      "tier": "character"
-    },
-    {
-      "id": "f5_vindicator",
-      "tier": "character"
-    },
-    {
-      "id": "f5_visionar",
-      "tier": "character"
-    },
-    {
-      "id": "f5_wildinceptor",
       "tier": "character"
     },
     {
@@ -1446,267 +183,35 @@
       "tier": "character"
     },
     {
-      "id": "f6_altgeneral",
-      "tier": "character"
-    },
-    {
-      "id": "f6_altgeneraltier2",
-      "tier": "character"
-    },
-    {
-      "id": "f6_bonechillbarrier",
-      "tier": "character"
-    },
-    {
-      "id": "f6_buildcommon",
-      "tier": "character"
-    },
-    {
-      "id": "f6_buildlegendary",
-      "tier": "character"
-    },
-    {
-      "id": "f6_buildminion",
-      "tier": "character"
-    },
-    {
-      "id": "f6_bur",
-      "tier": "character"
-    },
-    {
-      "id": "f6_circulus",
-      "tier": "character"
-    },
-    {
-      "id": "f6_crystalbeetle",
-      "tier": "character"
-    },
-    {
-      "id": "f6_doofybear",
-      "tier": "character"
-    },
-    {
-      "id": "f6_draugarlord",
-      "tier": "character"
-    },
-    {
-      "id": "f6_eldersaberspine",
-      "tier": "character"
-    },
-    {
-      "id": "f6_elklodon",
-      "tier": "character"
-    },
-    {
-      "id": "f6_evilcrystalwisp",
-      "tier": "character"
-    },
-    {
-      "id": "f6_explodingwall",
-      "tier": "character"
-    },
-    {
-      "id": "f6_faiefestive",
-      "tier": "character"
-    },
-    {
-      "id": "f6_fenrirwarmaster",
-      "tier": "character"
-    },
-    {
-      "id": "f6_fenrirwerewolf",
-      "tier": "character"
-    },
-    {
-      "id": "f6_freeblade",
-      "tier": "character"
-    },
-    {
-      "id": "f6_frostbitehawker",
-      "tier": "character"
-    },
-    {
-      "id": "f6_frostdrake",
-      "tier": "character"
-    },
-    {
-      "id": "f6_frostiva",
-      "tier": "character"
-    },
-    {
-      "id": "f6_general",
-      "tier": "character"
-    },
-    {
-      "id": "f6_ghostseraphim",
-      "tier": "character"
-    },
-    {
-      "id": "f6_grandmasterembla",
-      "tier": "character"
-    },
-    {
-      "id": "f6_gravitywell",
-      "tier": "character"
-    },
-    {
-      "id": "f6_greatwhitenorth",
-      "tier": "character"
-    },
-    {
-      "id": "f6_huldra",
-      "tier": "character"
-    },
-    {
-      "id": "f6_icedryad",
-      "tier": "character"
-    },
-    {
-      "id": "f6_icehornet",
-      "tier": "character"
-    },
-    {
-      "id": "f6_icy",
-      "tier": "character"
-    },
-    {
-      "id": "f6_ilenamk2",
-      "tier": "character"
-    },
-    {
-      "id": "f6_justice",
-      "tier": "character"
-    },
-    {
-      "id": "f6_kindredhunter",
-      "tier": "character"
-    },
-    {
-      "id": "f6_mech",
-      "tier": "character"
-    },
-    {
-      "id": "f6_minitreant",
-      "tier": "character"
-    },
-    {
-      "id": "f6_motherofdrakes",
-      "tier": "character"
-    },
-    {
-      "id": "f6_myriad",
-      "tier": "character"
-    },
-    {
-      "id": "f6_mythronquest",
-      "tier": "character"
-    },
-    {
-      "id": "f6_perfectreflection",
-      "tier": "character"
-    },
-    {
-      "id": "f6_ravager",
-      "tier": "character"
-    },
-    {
-      "id": "f6_seismicelemental",
-      "tier": "character"
-    },
-    {
-      "id": "f6_sentinel",
-      "tier": "character"
-    },
-    {
-      "id": "f6_shadowvespyr",
-      "tier": "character"
-    },
-    {
-      "id": "f6_sinergyunit",
-      "tier": "character"
-    },
-    {
-      "id": "f6_sister",
-      "tier": "character"
-    },
-    {
-      "id": "f6_sleetdasher",
-      "tier": "character"
-    },
-    {
-      "id": "f6_snowchaser",
-      "tier": "character"
-    },
-    {
-      "id": "f6_snowchasermk2",
-      "tier": "character"
-    },
-    {
-      "id": "f6_snowman",
-      "tier": "character"
-    },
-    {
-      "id": "f6_snowrippler",
-      "tier": "character"
-    },
-    {
-      "id": "f6_snowwyvern",
-      "tier": "character"
-    },
-    {
-      "id": "f6_spiritwolf",
-      "tier": "character"
-    },
-    {
-      "id": "f6_tier2general",
-      "tier": "character"
-    },
-    {
-      "id": "f6_treant",
-      "tier": "character"
-    },
-    {
-      "id": "f6_tundraguardian",
-      "tier": "character"
-    },
-    {
-      "id": "f6_vanarsentinel",
-      "tier": "character"
-    },
-    {
-      "id": "f6_voiceofthewind",
-      "tier": "character"
-    },
-    {
-      "id": "f6_waterbear",
-      "tier": "character"
-    },
-    {
-      "id": "f6_waterelemental",
-      "tier": "character"
-    },
-    {
-      "id": "f6_whitewyvern",
-      "tier": "character"
-    },
-    {
-      "id": "f6_wolfraven",
-      "tier": "character"
-    },
-    {
-      "id": "f6_ynuyttracker",
-      "tier": "character"
-    },
-    {
-      "id": "f6_ynuytunleashed",
-      "tier": "character"
-    },
-    {
-      "id": "f6_ynuytwarlock",
-      "tier": "character"
-    },
-    {
       "id": "neutral_abjudicator",
+      "tier": "character"
+    },
+    {
+      "id": "boss_borealjuggernaut",
+      "tier": "complex"
+    },
+    {
+      "id": "f1_altgeneral",
+      "tier": "character"
+    },
+    {
+      "id": "f2_altgeneral",
+      "tier": "character"
+    },
+    {
+      "id": "f3_altgeneral",
+      "tier": "character"
+    },
+    {
+      "id": "f4_abyssiansentinel",
+      "tier": "character"
+    },
+    {
+      "id": "f5_altgeneral",
+      "tier": "character"
+    },
+    {
+      "id": "f6_altgeneral",
       "tier": "character"
     },
     {
@@ -1714,7 +219,63 @@
       "tier": "character"
     },
     {
+      "id": "boss_candypanda",
+      "tier": "complex"
+    },
+    {
+      "id": "f1_altgeneraltier2",
+      "tier": "character"
+    },
+    {
+      "id": "f2_altgeneraltier2",
+      "tier": "character"
+    },
+    {
+      "id": "f3_altgeneraltier2",
+      "tier": "character"
+    },
+    {
+      "id": "f4_altgeneral",
+      "tier": "character"
+    },
+    {
+      "id": "f5_altgeneraltier2",
+      "tier": "character"
+    },
+    {
+      "id": "f6_altgeneraltier2",
+      "tier": "character"
+    },
+    {
       "id": "neutral_aethermaster",
+      "tier": "character"
+    },
+    {
+      "id": "boss_christmas",
+      "tier": "complex"
+    },
+    {
+      "id": "f1_azuritelion",
+      "tier": "character"
+    },
+    {
+      "id": "f2_buildcommon",
+      "tier": "character"
+    },
+    {
+      "id": "f3_badlandsscout",
+      "tier": "character"
+    },
+    {
+      "id": "f4_altgeneraltier2",
+      "tier": "character"
+    },
+    {
+      "id": "f5_buildcommon",
+      "tier": "character"
+    },
+    {
+      "id": "f6_bonechillbarrier",
       "tier": "character"
     },
     {
@@ -1722,7 +283,63 @@
       "tier": "character"
     },
     {
+      "id": "boss_city",
+      "tier": "complex"
+    },
+    {
+      "id": "f1_bromemk2",
+      "tier": "character"
+    },
+    {
+      "id": "f2_buildlegendary",
+      "tier": "character"
+    },
+    {
+      "id": "f3_bobble",
+      "tier": "character"
+    },
+    {
+      "id": "f4_blacksolus",
+      "tier": "character"
+    },
+    {
+      "id": "f5_buildminion",
+      "tier": "character"
+    },
+    {
+      "id": "f6_buildcommon",
+      "tier": "character"
+    },
+    {
       "id": "neutral_arrowwhistler",
+      "tier": "character"
+    },
+    {
+      "id": "boss_decepticle",
+      "tier": "complex"
+    },
+    {
+      "id": "f1_buildcommon",
+      "tier": "character"
+    },
+    {
+      "id": "f2_buildminion",
+      "tier": "character"
+    },
+    {
+      "id": "f3_buildcommon",
+      "tier": "character"
+    },
+    {
+      "id": "f4_bloodmoon",
+      "tier": "character"
+    },
+    {
+      "id": "f5_catalystquillbeast",
+      "tier": "character"
+    },
+    {
+      "id": "f6_buildlegendary",
       "tier": "character"
     },
     {
@@ -1730,7 +347,63 @@
       "tier": "character"
     },
     {
+      "id": "boss_decepticlechassis",
+      "tier": "complex"
+    },
+    {
+      "id": "f1_buildminion",
+      "tier": "character"
+    },
+    {
+      "id": "f2_caligrapher",
+      "tier": "character"
+    },
+    {
+      "id": "f3_buildminion",
+      "tier": "character"
+    },
+    {
+      "id": "f4_buildcommon",
+      "tier": "character"
+    },
+    {
+      "id": "f5_dreadnaught",
+      "tier": "character"
+    },
+    {
+      "id": "f6_buildminion",
+      "tier": "character"
+    },
+    {
       "id": "neutral_artificereshaper",
+      "tier": "character"
+    },
+    {
+      "id": "boss_decepticlehelm",
+      "tier": "complex"
+    },
+    {
+      "id": "f1_caliber-o",
+      "tier": "character"
+    },
+    {
+      "id": "f2_chakriavatar",
+      "tier": "character"
+    },
+    {
+      "id": "f3_ciphyronmk2",
+      "tier": "character"
+    },
+    {
+      "id": "f4_buildlegendary",
+      "tier": "character"
+    },
+    {
+      "id": "f5_earthwalker",
+      "tier": "character"
+    },
+    {
+      "id": "f6_bur",
       "tier": "character"
     },
     {
@@ -1738,7 +411,63 @@
       "tier": "character"
     },
     {
+      "id": "boss_decepticleprime",
+      "tier": "complex"
+    },
+    {
+      "id": "f1_caster",
+      "tier": "character"
+    },
+    {
+      "id": "f2_eclipseasura",
+      "tier": "character"
+    },
+    {
+      "id": "f3_deathobelysk",
+      "tier": "character"
+    },
+    {
+      "id": "f4_buildminion",
+      "tier": "character"
+    },
+    {
+      "id": "f5_egg",
+      "tier": "character"
+    },
+    {
+      "id": "f6_circulus",
+      "tier": "character"
+    },
+    {
       "id": "neutral_azureherald",
+      "tier": "character"
+    },
+    {
+      "id": "boss_decepticlesword",
+      "tier": "complex"
+    },
+    {
+      "id": "f1_elyxstormblade",
+      "tier": "character"
+    },
+    {
+      "id": "f2_eternitypainter",
+      "tier": "character"
+    },
+    {
+      "id": "f3_dervish",
+      "tier": "character"
+    },
+    {
+      "id": "f4_crawler",
+      "tier": "character"
+    },
+    {
+      "id": "f5_firebreather",
+      "tier": "character"
+    },
+    {
+      "id": "f6_crystalbeetle",
       "tier": "character"
     },
     {
@@ -1746,7 +475,63 @@
       "tier": "character"
     },
     {
+      "id": "boss_decepticlewings",
+      "tier": "complex"
+    },
+    {
+      "id": "f1_elyxstormblademk2",
+      "tier": "character"
+    },
+    {
+      "id": "f2_firewyrm",
+      "tier": "character"
+    },
+    {
+      "id": "f3_desertspirit",
+      "tier": "character"
+    },
+    {
+      "id": "f4_creepmangler",
+      "tier": "character"
+    },
+    {
+      "id": "f5_flumposaur",
+      "tier": "character"
+    },
+    {
+      "id": "f6_doofybear",
+      "tier": "character"
+    },
+    {
       "id": "neutral_beastcavern",
+      "tier": "character"
+    },
+    {
+      "id": "boss_dissonance",
+      "tier": "complex"
+    },
+    {
+      "id": "f1_excelsious",
+      "tier": "character"
+    },
+    {
+      "id": "f2_flareslinger",
+      "tier": "character"
+    },
+    {
+      "id": "f3_dreamshaper",
+      "tier": "character"
+    },
+    {
+      "id": "f4_creepydemon",
+      "tier": "character"
+    },
+    {
+      "id": "f5_general",
+      "tier": "character"
+    },
+    {
+      "id": "f6_draugarlord",
       "tier": "character"
     },
     {
@@ -1754,7 +539,63 @@
       "tier": "character"
     },
     {
+      "id": "boss_emp",
+      "tier": "complex"
+    },
+    {
+      "id": "f1_fiz",
+      "tier": "character"
+    },
+    {
+      "id": "f2_general",
+      "tier": "character"
+    },
+    {
+      "id": "f3_dunecaster",
+      "tier": "character"
+    },
+    {
+      "id": "f4_daemondeep",
+      "tier": "character"
+    },
+    {
+      "id": "f5_genesis",
+      "tier": "character"
+    },
+    {
+      "id": "f6_eldersaberspine",
+      "tier": "character"
+    },
+    {
       "id": "neutral_beastmaster",
+      "tier": "character"
+    },
+    {
+      "id": "boss_gol",
+      "tier": "complex"
+    },
+    {
+      "id": "f1_friendsguard",
+      "tier": "character"
+    },
+    {
+      "id": "f2_general_skindogehai",
+      "tier": "character"
+    },
+    {
+      "id": "f3_duskweaver",
+      "tier": "character"
+    },
+    {
+      "id": "f4_daemongate",
+      "tier": "character"
+    },
+    {
+      "id": "f5_gibblegup",
+      "tier": "character"
+    },
+    {
+      "id": "f6_elklodon",
       "tier": "character"
     },
     {
@@ -1762,7 +603,63 @@
       "tier": "character"
     },
     {
+      "id": "boss_grym",
+      "tier": "complex"
+    },
+    {
+      "id": "f1_general",
+      "tier": "character"
+    },
+    {
+      "id": "f2_geomancer",
+      "tier": "character"
+    },
+    {
+      "id": "f3_endlessobelysk",
+      "tier": "character"
+    },
+    {
+      "id": "f4_daemonvoid",
+      "tier": "character"
+    },
+    {
+      "id": "f5_grandmasterkraigon",
+      "tier": "character"
+    },
+    {
+      "id": "f6_evilcrystalwisp",
+      "tier": "character"
+    },
+    {
       "id": "neutral_beastphasehound",
+      "tier": "character"
+    },
+    {
+      "id": "boss_harmony",
+      "tier": "complex"
+    },
+    {
+      "id": "f1_general_skinroguelegacy",
+      "tier": "character"
+    },
+    {
+      "id": "f2_godpalmblacktiger",
+      "tier": "character"
+    },
+    {
+      "id": "f3_eurus",
+      "tier": "character"
+    },
+    {
+      "id": "f4_darkspine",
+      "tier": "character"
+    },
+    {
+      "id": "f5_grimrock",
+      "tier": "character"
+    },
+    {
+      "id": "f6_explodingwall",
       "tier": "character"
     },
     {
@@ -1770,7 +667,63 @@
       "tier": "character"
     },
     {
+      "id": "boss_invader",
+      "tier": "complex"
+    },
+    {
+      "id": "f1_grandmasterzir",
+      "tier": "character"
+    },
+    {
+      "id": "f2_grandmasterzendo",
+      "tier": "character"
+    },
+    {
+      "id": "f3_falcius",
+      "tier": "character"
+    },
+    {
+      "id": "f4_deathknell",
+      "tier": "character"
+    },
+    {
+      "id": "f5_gro",
+      "tier": "character"
+    },
+    {
+      "id": "f6_faiefestive",
+      "tier": "character"
+    },
+    {
       "id": "neutral_beastsaberspinetiger",
+      "tier": "character"
+    },
+    {
+      "id": "boss_kane",
+      "tier": "complex"
+    },
+    {
+      "id": "f1_groundbreaker",
+      "tier": "character"
+    },
+    {
+      "id": "f2_hammonnladeseeker",
+      "tier": "character"
+    },
+    {
+      "id": "f3_general",
+      "tier": "character"
+    },
+    {
+      "id": "f4_demonofeternity",
+      "tier": "character"
+    },
+    {
+      "id": "f5_juggernaut",
+      "tier": "character"
+    },
+    {
+      "id": "f6_fenrirwarmaster",
       "tier": "character"
     },
     {
@@ -1778,7 +731,63 @@
       "tier": "character"
     },
     {
+      "id": "boss_kron",
+      "tier": "complex"
+    },
+    {
+      "id": "f1_gryphinox",
+      "tier": "character"
+    },
+    {
+      "id": "f2_heartofthesonghai",
+      "tier": "character"
+    },
+    {
+      "id": "f3_glassmirage",
+      "tier": "character"
+    },
+    {
+      "id": "f4_desolater",
+      "tier": "character"
+    },
+    {
+      "id": "f5_kolossus",
+      "tier": "character"
+    },
+    {
+      "id": "f6_fenrirwerewolf",
+      "tier": "character"
+    },
+    {
       "id": "neutral_blacklocust",
+      "tier": "character"
+    },
+    {
+      "id": "boss_legion",
+      "tier": "complex"
+    },
+    {
+      "id": "f1_invincibuddy",
+      "tier": "character"
+    },
+    {
+      "id": "f2_katara",
+      "tier": "character"
+    },
+    {
+      "id": "f3_grandmasternoshrak",
+      "tier": "character"
+    },
+    {
+      "id": "f4_engulfingshadow",
+      "tier": "character"
+    },
+    {
+      "id": "f5_kujata",
+      "tier": "character"
+    },
+    {
+      "id": "f6_freeblade",
       "tier": "character"
     },
     {
@@ -1786,7 +795,63 @@
       "tier": "character"
     },
     {
+      "id": "boss_malyk",
+      "tier": "complex"
+    },
+    {
+      "id": "f1_ironcliffeguardian",
+      "tier": "character"
+    },
+    {
+      "id": "f2_keshraifanblade",
+      "tier": "character"
+    },
+    {
+      "id": "f3_incinera",
+      "tier": "character"
+    },
+    {
+      "id": "f4_fallenaspect",
+      "tier": "character"
+    },
+    {
+      "id": "f5_lavalasher",
+      "tier": "character"
+    },
+    {
+      "id": "f6_frostbitehawker",
+      "tier": "character"
+    },
+    {
       "id": "neutral_bloodletter",
+      "tier": "character"
+    },
+    {
+      "id": "boss_manaman",
+      "tier": "complex"
+    },
+    {
+      "id": "f1_ironcliffemonument",
+      "tier": "character"
+    },
+    {
+      "id": "f2_kibeholder",
+      "tier": "character"
+    },
+    {
+      "id": "f3_insightcaster",
+      "tier": "character"
+    },
+    {
+      "id": "f4_furosa",
+      "tier": "character"
+    },
+    {
+      "id": "f5_magma",
+      "tier": "character"
+    },
+    {
+      "id": "f6_frostdrake",
       "tier": "character"
     },
     {
@@ -1794,7 +859,63 @@
       "tier": "character"
     },
     {
+      "id": "boss_orias",
+      "tier": "complex"
+    },
+    {
+      "id": "f1_kaisergladiator",
+      "tier": "character"
+    },
+    {
+      "id": "f2_kindling",
+      "tier": "character"
+    },
+    {
+      "id": "f3_irondervish",
+      "tier": "character"
+    },
+    {
+      "id": "f4_general",
+      "tier": "character"
+    },
+    {
+      "id": "f5_mandrake",
+      "tier": "character"
+    },
+    {
+      "id": "f6_frostiva",
+      "tier": "character"
+    },
+    {
       "id": "neutral_blueconjurer",
+      "tier": "character"
+    },
+    {
+      "id": "boss_oriasidol",
+      "tier": "complex"
+    },
+    {
+      "id": "f1_kingsguard",
+      "tier": "character"
+    },
+    {
+      "id": "f2_lanternfox",
+      "tier": "character"
+    },
+    {
+      "id": "f3_ishtarhunter",
+      "tier": "character"
+    },
+    {
+      "id": "f4_gloomchaser",
+      "tier": "character"
+    },
+    {
+      "id": "f5_mankatorwarbeast",
+      "tier": "character"
+    },
+    {
+      "id": "f6_general",
       "tier": "character"
     },
     {
@@ -1802,7 +923,63 @@
       "tier": "character"
     },
     {
+      "id": "boss_paragon",
+      "tier": "complex"
+    },
+    {
+      "id": "f1_leovoyant",
+      "tier": "character"
+    },
+    {
+      "id": "f2_mage4winds",
+      "tier": "character"
+    },
+    {
+      "id": "f3_keeperofages",
+      "tier": "character"
+    },
+    {
+      "id": "f4_gor",
+      "tier": "character"
+    },
+    {
+      "id": "f5_mech",
+      "tier": "character"
+    },
+    {
+      "id": "f6_ghostseraphim",
+      "tier": "character"
+    },
+    {
       "id": "neutral_boulderbreach",
+      "tier": "character"
+    },
+    {
+      "id": "boss_protector",
+      "tier": "complex"
+    },
+    {
+      "id": "f1_mech",
+      "tier": "character"
+    },
+    {
+      "id": "f2_masteroftaikwai",
+      "tier": "character"
+    },
+    {
+      "id": "f3_lavastormobelysk",
+      "tier": "character"
+    },
+    {
+      "id": "f4_grandmastervariax",
+      "tier": "character"
+    },
+    {
+      "id": "f5_megabrontodon",
+      "tier": "character"
+    },
+    {
+      "id": "f6_grandmasterembla",
       "tier": "character"
     },
     {
@@ -1810,7 +987,63 @@
       "tier": "character"
     },
     {
+      "id": "boss_sandpanther",
+      "tier": "complex"
+    },
+    {
+      "id": "f1_melee",
+      "tier": "character"
+    },
+    {
+      "id": "f2_mech",
+      "tier": "character"
+    },
+    {
+      "id": "f3_mech",
+      "tier": "character"
+    },
+    {
+      "id": "f4_horror",
+      "tier": "character"
+    },
+    {
+      "id": "f5_minibeast",
+      "tier": "character"
+    },
+    {
+      "id": "f6_gravitywell",
+      "tier": "character"
+    },
+    {
       "id": "neutral_buildcommon",
+      "tier": "character"
+    },
+    {
+      "id": "boss_serpenti",
+      "tier": "complex"
+    },
+    {
+      "id": "f1_peacekeeper",
+      "tier": "character"
+    },
+    {
+      "id": "f2_melee",
+      "tier": "character"
+    },
+    {
+      "id": "f3_miniscarab",
+      "tier": "character"
+    },
+    {
+      "id": "f4_horrorburster",
+      "tier": "character"
+    },
+    {
+      "id": "f5_molokihuntress",
+      "tier": "character"
+    },
+    {
+      "id": "f6_greatwhitenorth",
       "tier": "character"
     },
     {
@@ -1818,7 +1051,63 @@
       "tier": "character"
     },
     {
+      "id": "boss_shadowlord",
+      "tier": "complex"
+    },
+    {
+      "id": "f1_peacekeeper2",
+      "tier": "character"
+    },
+    {
+      "id": "f2_ogremonk02",
+      "tier": "character"
+    },
+    {
+      "id": "f3_nimbus",
+      "tier": "character"
+    },
+    {
+      "id": "f4_husk",
+      "tier": "character"
+    },
+    {
+      "id": "f5_mythronquest",
+      "tier": "character"
+    },
+    {
+      "id": "f6_huldra",
+      "tier": "character"
+    },
+    {
       "id": "neutral_buildminion",
+      "tier": "character"
+    },
+    {
+      "id": "boss_shinkagezendo",
+      "tier": "complex"
+    },
+    {
+      "id": "f1_radiantdragoon",
+      "tier": "character"
+    },
+    {
+      "id": "f2_onnabugeisha",
+      "tier": "character"
+    },
+    {
+      "id": "f3_obelyskduskwind",
+      "tier": "character"
+    },
+    {
+      "id": "f4_juggernaut",
+      "tier": "character"
+    },
+    {
+      "id": "f5_omniseer",
+      "tier": "character"
+    },
+    {
+      "id": "f6_icedryad",
       "tier": "character"
     },
     {
@@ -1826,7 +1115,63 @@
       "tier": "character"
     },
     {
+      "id": "boss_skurge",
+      "tier": "complex"
+    },
+    {
+      "id": "f1_ranged",
+      "tier": "character"
+    },
+    {
+      "id": "f2_onyxjaguar",
+      "tier": "character"
+    },
+    {
+      "id": "f3_obelyskgoldenflame",
+      "tier": "character"
+    },
+    {
+      "id": "f4_klaxon",
+      "tier": "character"
+    },
+    {
+      "id": "f5_orphanoftheaspect",
+      "tier": "character"
+    },
+    {
+      "id": "f6_icehornet",
+      "tier": "character"
+    },
+    {
       "id": "neutral_capriciouswarrior",
+      "tier": "character"
+    },
+    {
+      "id": "boss_skyfalltyrant",
+      "tier": "complex"
+    },
+    {
+      "id": "f1_rightfulheir",
+      "tier": "character"
+    },
+    {
+      "id": "f2_orizuru",
+      "tier": "character"
+    },
+    {
+      "id": "f3_obelyskredsand",
+      "tier": "character"
+    },
+    {
+      "id": "f4_limbodweller",
+      "tier": "character"
+    },
+    {
+      "id": "f5_oxalaia",
+      "tier": "character"
+    },
+    {
+      "id": "f6_icy",
       "tier": "character"
     },
     {
@@ -1834,7 +1179,63 @@
       "tier": "character"
     },
     {
+      "id": "boss_solfist",
+      "tier": "complex"
+    },
+    {
+      "id": "f1_scintilla",
+      "tier": "character"
+    },
+    {
+      "id": "f2_pandabear",
+      "tier": "character"
+    },
+    {
+      "id": "f3_onyxpantheran",
+      "tier": "character"
+    },
+    {
+      "id": "f4_maehvmk2",
+      "tier": "character"
+    },
+    {
+      "id": "f5_primordialgazer",
+      "tier": "character"
+    },
+    {
+      "id": "f6_ilenamk2",
+      "tier": "character"
+    },
+    {
       "id": "neutral_celebrant",
+      "tier": "character"
+    },
+    {
+      "id": "boss_soulstealer",
+      "tier": "complex"
+    },
+    {
+      "id": "f1_shieldforger",
+      "tier": "character"
+    },
+    {
+      "id": "f2_pandabear02",
+      "tier": "character"
+    },
+    {
+      "id": "f3_orbweaver",
+      "tier": "character"
+    },
+    {
+      "id": "f4_mech",
+      "tier": "character"
+    },
+    {
+      "id": "f5_pteryx",
+      "tier": "character"
+    },
+    {
+      "id": "f6_justice",
       "tier": "character"
     },
     {
@@ -1842,7 +1243,63 @@
       "tier": "character"
     },
     {
+      "id": "boss_spelleater",
+      "tier": "complex"
+    },
+    {
+      "id": "f1_silverguardsquire",
+      "tier": "character"
+    },
+    {
+      "id": "f2_panddo",
+      "tier": "character"
+    },
+    {
+      "id": "f3_palacetrinketeer",
+      "tier": "character"
+    },
+    {
+      "id": "f4_megafiend",
+      "tier": "character"
+    },
+    {
+      "id": "f5_ragebinder",
+      "tier": "character"
+    },
+    {
+      "id": "f6_kindredhunter",
+      "tier": "character"
+    },
+    {
       "id": "neutral_chaoselemental",
+      "tier": "character"
+    },
+    {
+      "id": "boss_taskmaster",
+      "tier": "complex"
+    },
+    {
+      "id": "f1_silvermanevanguard",
+      "tier": "character"
+    },
+    {
+      "id": "f2_paperdropper",
+      "tier": "character"
+    },
+    {
+      "id": "f3_pax",
+      "tier": "character"
+    },
+    {
+      "id": "f4_miniminion",
+      "tier": "character"
+    },
+    {
+      "id": "f5_ragnoramk2",
+      "tier": "character"
+    },
+    {
+      "id": "f6_mech",
       "tier": "character"
     },
     {
@@ -1850,7 +1307,63 @@
       "tier": "character"
     },
     {
+      "id": "boss_treatdemon",
+      "tier": "complex"
+    },
+    {
+      "id": "f1_sinergyunit",
+      "tier": "character"
+    },
+    {
+      "id": "f2_ranged",
+      "tier": "character"
+    },
+    {
+      "id": "f3_plague_totem",
+      "tier": "character"
+    },
+    {
+      "id": "f4_mistressofcommands",
+      "tier": "character"
+    },
+    {
+      "id": "f5_rancour",
+      "tier": "character"
+    },
+    {
+      "id": "f6_minitreant",
+      "tier": "character"
+    },
+    {
       "id": "neutral_contentiousbrute",
+      "tier": "character"
+    },
+    {
+      "id": "boss_treatdrake",
+      "tier": "complex"
+    },
+    {
+      "id": "f1_sister",
+      "tier": "character"
+    },
+    {
+      "id": "f2_seenoevil",
+      "tier": "character"
+    },
+    {
+      "id": "f3_pyromancer",
+      "tier": "character"
+    },
+    {
+      "id": "f4_moonrider",
+      "tier": "character"
+    },
+    {
+      "id": "f5_rex",
+      "tier": "character"
+    },
+    {
+      "id": "f6_motherofdrakes",
       "tier": "character"
     },
     {
@@ -1858,7 +1371,63 @@
       "tier": "character"
     },
     {
+      "id": "boss_treatoni",
+      "tier": "complex"
+    },
+    {
+      "id": "f1_slo",
+      "tier": "character"
+    },
+    {
+      "id": "f2_sekitori",
+      "tier": "character"
+    },
+    {
+      "id": "f3_rae",
+      "tier": "character"
+    },
+    {
+      "id": "f4_nightfiend",
+      "tier": "character"
+    },
+    {
+      "id": "f5_silitharelder",
+      "tier": "character"
+    },
+    {
+      "id": "f6_myriad",
+      "tier": "character"
+    },
+    {
       "id": "neutral_critterc",
+      "tier": "character"
+    },
+    {
+      "id": "boss_umbra",
+      "tier": "complex"
+    },
+    {
+      "id": "f1_solarius",
+      "tier": "character"
+    },
+    {
+      "id": "f2_sepukku",
+      "tier": "character"
+    },
+    {
+      "id": "f3_rehorah",
+      "tier": "character"
+    },
+    {
+      "id": "f4_nightsorrow",
+      "tier": "character"
+    },
+    {
+      "id": "f5_silitharveteran",
+      "tier": "character"
+    },
+    {
+      "id": "f6_mythronquest",
       "tier": "character"
     },
     {
@@ -1866,7 +1435,63 @@
       "tier": "character"
     },
     {
+      "id": "boss_unhallowed",
+      "tier": "complex"
+    },
+    {
+      "id": "f1_solpontiff",
+      "tier": "character"
+    },
+    {
+      "id": "f2_shidaimk2",
+      "tier": "character"
+    },
+    {
+      "id": "f3_sakkak",
+      "tier": "character"
+    },
+    {
+      "id": "f4_nocturn",
+      "tier": "character"
+    },
+    {
+      "id": "f5_silitharyoung",
+      "tier": "character"
+    },
+    {
+      "id": "f6_perfectreflection",
+      "tier": "character"
+    },
+    {
       "id": "neutral_cryptographer",
+      "tier": "character"
+    },
+    {
+      "id": "boss_valiant",
+      "tier": "complex"
+    },
+    {
+      "id": "f1_special",
+      "tier": "character"
+    },
+    {
+      "id": "f2_sister",
+      "tier": "character"
+    },
+    {
+      "id": "f3_sandhowler",
+      "tier": "character"
+    },
+    {
+      "id": "f4_ooz",
+      "tier": "character"
+    },
+    {
+      "id": "f5_sinergyunit",
+      "tier": "character"
+    },
+    {
+      "id": "f6_ravager",
       "tier": "character"
     },
     {
@@ -1874,7 +1499,63 @@
       "tier": "character"
     },
     {
+      "id": "boss_vampire",
+      "tier": "complex"
+    },
+    {
+      "id": "f1_spellbladeadept",
+      "tier": "character"
+    },
+    {
+      "id": "f2_songhaisentinel",
+      "tier": "character"
+    },
+    {
+      "id": "f3_scarabtera",
+      "tier": "character"
+    },
+    {
+      "id": "f4_phantasm",
+      "tier": "character"
+    },
+    {
+      "id": "f5_sister",
+      "tier": "character"
+    },
+    {
+      "id": "f6_seismicelemental",
+      "tier": "character"
+    },
+    {
       "id": "neutral_dagonafish",
+      "tier": "character"
+    },
+    {
+      "id": "boss_wolfpunch",
+      "tier": "complex"
+    },
+    {
+      "id": "f1_sunbreaker",
+      "tier": "character"
+    },
+    {
+      "id": "f2_sparrowhawk",
+      "tier": "character"
+    },
+    {
+      "id": "f3_sinergyunit",
+      "tier": "character"
+    },
+    {
+      "id": "f4_pitstrider",
+      "tier": "character"
+    },
+    {
+      "id": "f5_spiritharvester",
+      "tier": "character"
+    },
+    {
+      "id": "f6_sentinel",
       "tier": "character"
     },
     {
@@ -1882,7 +1563,63 @@
       "tier": "character"
     },
     {
+      "id": "boss_wraith",
+      "tier": "complex"
+    },
+    {
+      "id": "f1_sunbreakguardian",
+      "tier": "character"
+    },
+    {
+      "id": "f2_special",
+      "tier": "character"
+    },
+    {
+      "id": "f3_sirocco",
+      "tier": "character"
+    },
+    {
+      "id": "f4_plaguedr",
+      "tier": "character"
+    },
+    {
+      "id": "f5_support",
+      "tier": "character"
+    },
+    {
+      "id": "f6_shadowvespyr",
+      "tier": "character"
+    },
+    {
       "id": "neutral_daywatcher",
+      "tier": "character"
+    },
+    {
+      "id": "boss_wujin",
+      "tier": "complex"
+    },
+    {
+      "id": "f1_sunforgelancer",
+      "tier": "character"
+    },
+    {
+      "id": "f2_spellthief",
+      "tier": "character"
+    },
+    {
+      "id": "f3_sister",
+      "tier": "character"
+    },
+    {
+      "id": "f4_reaperninemoons",
+      "tier": "character"
+    },
+    {
+      "id": "f5_tank",
+      "tier": "character"
+    },
+    {
+      "id": "f6_sinergyunit",
       "tier": "character"
     },
     {
@@ -1890,7 +1627,55 @@
       "tier": "character"
     },
     {
+      "id": "f1_sunriser",
+      "tier": "character"
+    },
+    {
+      "id": "f2_stormkage",
+      "tier": "character"
+    },
+    {
+      "id": "f3_starfirescarab",
+      "tier": "character"
+    },
+    {
+      "id": "f4_remora",
+      "tier": "character"
+    },
+    {
+      "id": "f5_thraex",
+      "tier": "character"
+    },
+    {
+      "id": "f6_sister",
+      "tier": "character"
+    },
+    {
       "id": "neutral_deceptib0t",
+      "tier": "character"
+    },
+    {
+      "id": "f1_sunstonemaiden",
+      "tier": "character"
+    },
+    {
+      "id": "f2_supekuta",
+      "tier": "character"
+    },
+    {
+      "id": "f3_tier2general",
+      "tier": "character"
+    },
+    {
+      "id": "f4_shadowdancer",
+      "tier": "character"
+    },
+    {
+      "id": "f5_tier2general",
+      "tier": "character"
+    },
+    {
+      "id": "f6_sleetdasher",
       "tier": "character"
     },
     {
@@ -1898,7 +1683,55 @@
       "tier": "character"
     },
     {
+      "id": "f1_sunstonetemplar",
+      "tier": "character"
+    },
+    {
+      "id": "f2_support",
+      "tier": "character"
+    },
+    {
+      "id": "f3_trifectaperfecta",
+      "tier": "character"
+    },
+    {
+      "id": "f4_sinergyunit",
+      "tier": "character"
+    },
+    {
+      "id": "f5_unstableflump",
+      "tier": "character"
+    },
+    {
+      "id": "f6_snowchaser",
+      "tier": "character"
+    },
+    {
       "id": "neutral_diamondgolem",
+      "tier": "character"
+    },
+    {
+      "id": "f1_sunwisp",
+      "tier": "character"
+    },
+    {
+      "id": "f2_synergyunit",
+      "tier": "character"
+    },
+    {
+      "id": "f3_windgiver",
+      "tier": "character"
+    },
+    {
+      "id": "f4_siren",
+      "tier": "character"
+    },
+    {
+      "id": "f5_unstableleviathan",
+      "tier": "character"
+    },
+    {
+      "id": "f6_snowchasermk2",
       "tier": "character"
     },
     {
@@ -1906,7 +1739,55 @@
       "tier": "character"
     },
     {
+      "id": "f1_support",
+      "tier": "character"
+    },
+    {
+      "id": "f2_tank",
+      "tier": "character"
+    },
+    {
+      "id": "f3_windshriek",
+      "tier": "character"
+    },
+    {
+      "id": "f4_sister",
+      "tier": "character"
+    },
+    {
+      "id": "f5_upgradizon",
+      "tier": "character"
+    },
+    {
+      "id": "f6_snowman",
+      "tier": "character"
+    },
+    {
       "id": "neutral_dreamgazer",
+      "tier": "character"
+    },
+    {
+      "id": "f1_tank",
+      "tier": "character"
+    },
+    {
+      "id": "f2_tier2general",
+      "tier": "character"
+    },
+    {
+      "id": "f3_windslicer",
+      "tier": "character"
+    },
+    {
+      "id": "f4_skullcaster",
+      "tier": "character"
+    },
+    {
+      "id": "f5_valknu",
+      "tier": "character"
+    },
+    {
+      "id": "f6_snowrippler",
       "tier": "character"
     },
     {
@@ -1914,7 +1795,55 @@
       "tier": "character"
     },
     {
+      "id": "f1_tier2general",
+      "tier": "character"
+    },
+    {
+      "id": "f2_twilightfox",
+      "tier": "character"
+    },
+    {
+      "id": "f3_windstriker",
+      "tier": "character"
+    },
+    {
+      "id": "f4_tier2general",
+      "tier": "character"
+    },
+    {
+      "id": "f5_vindicator",
+      "tier": "character"
+    },
+    {
+      "id": "f6_snowwyvern",
+      "tier": "character"
+    },
+    {
       "id": "neutral_eclipse",
+      "tier": "character"
+    },
+    {
+      "id": "f1_warblade",
+      "tier": "character"
+    },
+    {
+      "id": "f2_xho",
+      "tier": "character"
+    },
+    {
+      "id": "f3_zephyr",
+      "tier": "character"
+    },
+    {
+      "id": "f4_underworldbrute",
+      "tier": "character"
+    },
+    {
+      "id": "f5_visionar",
+      "tier": "character"
+    },
+    {
+      "id": "f6_spiritwolf",
       "tier": "character"
     },
     {
@@ -1922,7 +1851,35 @@
       "tier": "character"
     },
     {
+      "id": "f1_windbladecommander",
+      "tier": "character"
+    },
+    {
+      "id": "f3_zirixfestive",
+      "tier": "character"
+    },
+    {
+      "id": "f5_wildinceptor",
+      "tier": "character"
+    },
+    {
+      "id": "f6_tier2general",
+      "tier": "character"
+    },
+    {
       "id": "neutral_envybaer",
+      "tier": "character"
+    },
+    {
+      "id": "f1_xylestormblade",
+      "tier": "character"
+    },
+    {
+      "id": "f3_zodiac",
+      "tier": "character"
+    },
+    {
+      "id": "f6_treant",
       "tier": "character"
     },
     {
@@ -1930,7 +1887,19 @@
       "tier": "character"
     },
     {
+      "id": "f3_zodiac02",
+      "tier": "character"
+    },
+    {
+      "id": "f6_tundraguardian",
+      "tier": "character"
+    },
+    {
       "id": "neutral_feralu",
+      "tier": "character"
+    },
+    {
+      "id": "f6_vanarsentinel",
       "tier": "character"
     },
     {
@@ -1938,7 +1907,15 @@
       "tier": "character"
     },
     {
+      "id": "f6_voiceofthewind",
+      "tier": "character"
+    },
+    {
       "id": "neutral_fog",
+      "tier": "character"
+    },
+    {
+      "id": "f6_waterbear",
       "tier": "character"
     },
     {
@@ -1946,7 +1923,15 @@
       "tier": "character"
     },
     {
+      "id": "f6_waterelemental",
+      "tier": "character"
+    },
+    {
       "id": "neutral_gauntletmaster",
+      "tier": "character"
+    },
+    {
+      "id": "f6_whitewyvern",
       "tier": "character"
     },
     {
@@ -1954,7 +1939,15 @@
       "tier": "character"
     },
     {
+      "id": "f6_wolfraven",
+      "tier": "character"
+    },
+    {
       "id": "neutral_ghostlynx",
+      "tier": "character"
+    },
+    {
+      "id": "f6_ynuyttracker",
       "tier": "character"
     },
     {
@@ -1962,7 +1955,15 @@
       "tier": "character"
     },
     {
+      "id": "f6_ynuytunleashed",
+      "tier": "character"
+    },
+    {
       "id": "neutral_giantcrab",
+      "tier": "character"
+    },
+    {
+      "id": "f6_ynuytwarlock",
       "tier": "character"
     },
     {
