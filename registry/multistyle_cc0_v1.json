@@ -1,0 +1,933 @@
+{
+  "schema": "pixelagi-multistyle-v1",
+  "source": {
+    "repo": "series-ai/jam-ready-assets",
+    "revision": "64f9ddc33d42353f9eee105e0a16ec48323f2d20",
+    "url": "https://github.com/series-ai/jam-ready-assets",
+    "rights": "Pack-specific CC0-1.0 only; repository also includes explicitly restricted RUN License packs which must never be ingested"
+  },
+  "artist_splits": {
+    "val": [
+      "GrafxKid"
+    ],
+    "test": [
+      "Ansimuz",
+      "Pixel Frog"
+    ]
+  },
+  "packs": [
+    {
+      "id": "0x72-dungeon-tileset-ii",
+      "title": "0X72 Dungeon Tileset Ii",
+      "path": "0x72-dungeon-tileset-ii/2D",
+      "artist": "0x72",
+      "domain": "dungeon",
+      "style_tags": [
+        "16px",
+        "limited-palette"
+      ],
+      "concept_tags": [
+        "characters",
+        "items",
+        "tiles"
+      ],
+      "ambience_tags": [
+        "dark",
+        "fantasy"
+      ],
+      "source_url": "https://0x72.itch.io/dungeontileset-ii",
+      "review_status": "approved-cc0"
+    },
+    {
+      "id": "ansimuz-gothicvania-cemetery",
+      "title": "Ansimuz Gothicvania Cemetery",
+      "path": "ansimuz-gothicvania-cemetery/2D",
+      "artist": "Ansimuz",
+      "domain": "background",
+      "style_tags": [
+        "side-view",
+        "high-detail",
+        "parallax"
+      ],
+      "concept_tags": [
+        "background",
+        "characters",
+        "environment"
+      ],
+      "ambience_tags": [
+        "gothic",
+        "nocturnal",
+        "horror"
+      ],
+      "source_url": "https://ansimuz.itch.io/gothicvania-cemetery",
+      "review_status": "approved-cc0"
+    },
+    {
+      "id": "ansimuz-sunnyland",
+      "title": "Ansimuz Sunnyland",
+      "path": "ansimuz-sunnyland/2D",
+      "artist": "Ansimuz",
+      "domain": "environment",
+      "style_tags": [
+        "side-view",
+        "colorful",
+        "platformer"
+      ],
+      "concept_tags": [
+        "terrain",
+        "characters",
+        "background"
+      ],
+      "ambience_tags": [
+        "sunny",
+        "playful",
+        "nature"
+      ],
+      "source_url": "https://ansimuz.itch.io/",
+      "review_status": "approved-cc0"
+    },
+    {
+      "id": "pixel-adventure",
+      "title": "Pixel Adventure",
+      "path": "pixel-adventure/2D",
+      "artist": "Pixel Frog",
+      "domain": "platformer",
+      "style_tags": [
+        "bright",
+        "clean",
+        "high-contrast"
+      ],
+      "concept_tags": [
+        "characters",
+        "terrain",
+        "enemies",
+        "items"
+      ],
+      "ambience_tags": [
+        "whimsical",
+        "upbeat"
+      ],
+      "source_url": "https://pixelfrog-assets.itch.io/pixel-adventure-1",
+      "review_status": "approved-cc0"
+    },
+    {
+      "id": "foozle-lucifer-cultist",
+      "title": "Foozle Lucifer Cultist",
+      "path": "foozle-lucifer-cultist/2D",
+      "artist": "Foozle",
+      "domain": "characters",
+      "style_tags": [
+        "colorful",
+        "detailed",
+        "game-asset"
+      ],
+      "concept_tags": [
+        "characters",
+        "animation"
+      ],
+      "ambience_tags": [
+        "horror",
+        "gothic"
+      ],
+      "source_url": "https://foozlecc.itch.io/",
+      "review_status": "approved-cc0"
+    },
+    {
+      "id": "foozle-lucifer-dungeon-tileset",
+      "title": "Foozle Lucifer Dungeon Tileset",
+      "path": "foozle-lucifer-dungeon-tileset/2D",
+      "artist": "Foozle",
+      "domain": "dungeon",
+      "style_tags": [
+        "colorful",
+        "detailed",
+        "game-asset"
+      ],
+      "concept_tags": [
+        "terrain",
+        "tiles",
+        "environment"
+      ],
+      "ambience_tags": [
+        "dark",
+        "catacombs"
+      ],
+      "source_url": "https://foozlecc.itch.io/",
+      "review_status": "approved-cc0"
+    },
+    {
+      "id": "foozle-lucifer-effects",
+      "title": "Foozle Lucifer Effects",
+      "path": "foozle-lucifer-effects/2D",
+      "artist": "Foozle",
+      "domain": "effects",
+      "style_tags": [
+        "colorful",
+        "detailed",
+        "game-asset"
+      ],
+      "concept_tags": [
+        "effects",
+        "animation",
+        "particles"
+      ],
+      "ambience_tags": [
+        "magic",
+        "dramatic"
+      ],
+      "source_url": "https://foozlecc.itch.io/",
+      "review_status": "approved-cc0"
+    },
+    {
+      "id": "foozle-lucifer-equipment",
+      "title": "Foozle Lucifer Equipment",
+      "path": "foozle-lucifer-equipment/2D",
+      "artist": "Foozle",
+      "domain": "items",
+      "style_tags": [
+        "colorful",
+        "detailed",
+        "game-asset"
+      ],
+      "concept_tags": [
+        "weapons",
+        "items"
+      ],
+      "ambience_tags": [
+        "dark",
+        "fantasy"
+      ],
+      "source_url": "https://foozlecc.itch.io/",
+      "review_status": "approved-cc0"
+    },
+    {
+      "id": "foozle-lucifer-exterior-tileset",
+      "title": "Foozle Lucifer Exterior Tileset",
+      "path": "foozle-lucifer-exterior-tileset/2D",
+      "artist": "Foozle",
+      "domain": "environment",
+      "style_tags": [
+        "colorful",
+        "detailed",
+        "game-asset"
+      ],
+      "concept_tags": [
+        "tiles",
+        "terrain",
+        "buildings"
+      ],
+      "ambience_tags": [
+        "ruins",
+        "moody"
+      ],
+      "source_url": "https://foozlecc.itch.io/",
+      "review_status": "approved-cc0"
+    },
+    {
+      "id": "foozle-lucifer-lava-tileset",
+      "title": "Foozle Lucifer Lava Tileset",
+      "path": "foozle-lucifer-lava-tileset/2D",
+      "artist": "Foozle",
+      "domain": "environment",
+      "style_tags": [
+        "colorful",
+        "detailed",
+        "game-asset"
+      ],
+      "concept_tags": [
+        "tiles",
+        "terrain",
+        "liquid"
+      ],
+      "ambience_tags": [
+        "infernal",
+        "hot"
+      ],
+      "source_url": "https://foozlecc.itch.io/",
+      "review_status": "approved-cc0"
+    },
+    {
+      "id": "foozle-lucifer-necromancer",
+      "title": "Foozle Lucifer Necromancer",
+      "path": "foozle-lucifer-necromancer/2D",
+      "artist": "Foozle",
+      "domain": "characters",
+      "style_tags": [
+        "colorful",
+        "detailed",
+        "game-asset"
+      ],
+      "concept_tags": [
+        "characters",
+        "animation"
+      ],
+      "ambience_tags": [
+        "horror",
+        "arcane"
+      ],
+      "source_url": "https://foozlecc.itch.io/",
+      "review_status": "approved-cc0"
+    },
+    {
+      "id": "foozle-lucifer-pickups",
+      "title": "Foozle Lucifer Pickups",
+      "path": "foozle-lucifer-pickups/2D",
+      "artist": "Foozle",
+      "domain": "items",
+      "style_tags": [
+        "colorful",
+        "detailed",
+        "game-asset"
+      ],
+      "concept_tags": [
+        "items",
+        "collectibles"
+      ],
+      "ambience_tags": [
+        "fantasy"
+      ],
+      "source_url": "https://foozlecc.itch.io/",
+      "review_status": "approved-cc0"
+    },
+    {
+      "id": "foozle-lucifer-rpg-ui",
+      "title": "Foozle Lucifer Rpg Ui",
+      "path": "foozle-lucifer-rpg-ui/2D",
+      "artist": "Foozle",
+      "domain": "ui",
+      "style_tags": [
+        "colorful",
+        "detailed",
+        "game-asset"
+      ],
+      "concept_tags": [
+        "ui",
+        "icons"
+      ],
+      "ambience_tags": [
+        "dark",
+        "fantasy"
+      ],
+      "source_url": "https://foozlecc.itch.io/",
+      "review_status": "approved-cc0"
+    },
+    {
+      "id": "foozle-spire-tileset",
+      "title": "Foozle Spire Tileset",
+      "path": "foozle-spire-tileset/2D",
+      "artist": "Foozle",
+      "domain": "environment",
+      "style_tags": [
+        "colorful",
+        "detailed",
+        "game-asset"
+      ],
+      "concept_tags": [
+        "terrain",
+        "tiles"
+      ],
+      "ambience_tags": [
+        "fantasy",
+        "dark"
+      ],
+      "source_url": "https://foozlecc.itch.io/",
+      "review_status": "approved-cc0"
+    },
+    {
+      "id": "foozle-spire-enemies-flying",
+      "title": "Foozle Spire Enemies Flying",
+      "path": "foozle-spire-enemies-flying/2D",
+      "artist": "Foozle",
+      "domain": "characters",
+      "style_tags": [
+        "colorful",
+        "detailed",
+        "game-asset"
+      ],
+      "concept_tags": [
+        "enemies",
+        "animation"
+      ],
+      "ambience_tags": [
+        "dark",
+        "fantasy"
+      ],
+      "source_url": "https://foozlecc.itch.io/",
+      "review_status": "approved-cc0"
+    },
+    {
+      "id": "foozle-spire-towers-1",
+      "title": "Foozle Spire Towers 1",
+      "path": "foozle-spire-towers-1/2D",
+      "artist": "Foozle",
+      "domain": "structures",
+      "style_tags": [
+        "colorful",
+        "detailed",
+        "game-asset"
+      ],
+      "concept_tags": [
+        "buildings",
+        "towers"
+      ],
+      "ambience_tags": [
+        "fantasy",
+        "military"
+      ],
+      "source_url": "https://foozlecc.itch.io/",
+      "review_status": "approved-cc0"
+    },
+    {
+      "id": "foozle-void-environment",
+      "title": "Foozle Void Environment",
+      "path": "foozle-void-environment/2D",
+      "artist": "Foozle",
+      "domain": "background",
+      "style_tags": [
+        "colorful",
+        "detailed",
+        "game-asset"
+      ],
+      "concept_tags": [
+        "space",
+        "background",
+        "environment"
+      ],
+      "ambience_tags": [
+        "cosmic",
+        "sci-fi"
+      ],
+      "source_url": "https://foozlecc.itch.io/",
+      "review_status": "approved-cc0"
+    },
+    {
+      "id": "foozle-void-main-ship",
+      "title": "Foozle Void Main Ship",
+      "path": "foozle-void-main-ship/2D",
+      "artist": "Foozle",
+      "domain": "characters",
+      "style_tags": [
+        "colorful",
+        "detailed",
+        "game-asset"
+      ],
+      "concept_tags": [
+        "ships",
+        "animation",
+        "vehicles"
+      ],
+      "ambience_tags": [
+        "sci-fi",
+        "cosmic"
+      ],
+      "source_url": "https://foozlecc.itch.io/",
+      "review_status": "approved-cc0"
+    },
+    {
+      "id": "grafxkid-rocky-roads",
+      "title": "Grafxkid Rocky Roads",
+      "path": "grafxkid-rocky-roads/2D",
+      "artist": "GrafxKid",
+      "domain": "environment",
+      "style_tags": [
+        "stylized",
+        "limited-palette",
+        "retro"
+      ],
+      "concept_tags": [
+        "terrain",
+        "characters",
+        "background"
+      ],
+      "ambience_tags": [
+        "adventure",
+        "playful"
+      ],
+      "source_url": "https://grafxkid.itch.io/",
+      "review_status": "approved-cc0"
+    },
+    {
+      "id": "grafxkid-seasonal-tilesets",
+      "title": "Grafxkid Seasonal Tilesets",
+      "path": "grafxkid-seasonal-tilesets/2D",
+      "artist": "GrafxKid",
+      "domain": "environment",
+      "style_tags": [
+        "stylized",
+        "limited-palette",
+        "retro"
+      ],
+      "concept_tags": [
+        "terrain",
+        "tiles"
+      ],
+      "ambience_tags": [
+        "seasonal",
+        "nature"
+      ],
+      "source_url": "https://grafxkid.itch.io/",
+      "review_status": "approved-cc0"
+    },
+    {
+      "id": "grafxkid-sprite-pack-1",
+      "title": "Grafxkid Sprite Pack 1",
+      "path": "grafxkid-sprite-pack-1/2D",
+      "artist": "GrafxKid",
+      "domain": "characters",
+      "style_tags": [
+        "stylized",
+        "limited-palette",
+        "retro"
+      ],
+      "concept_tags": [
+        "characters",
+        "animation"
+      ],
+      "ambience_tags": [
+        "retro",
+        "playful"
+      ],
+      "source_url": "https://grafxkid.itch.io/",
+      "review_status": "approved-cc0"
+    },
+    {
+      "id": "grafxkid-sprite-pack-2",
+      "title": "Grafxkid Sprite Pack 2",
+      "path": "grafxkid-sprite-pack-2/2D",
+      "artist": "GrafxKid",
+      "domain": "characters",
+      "style_tags": [
+        "stylized",
+        "limited-palette",
+        "retro"
+      ],
+      "concept_tags": [
+        "characters",
+        "animation"
+      ],
+      "ambience_tags": [
+        "arcade",
+        "playful"
+      ],
+      "source_url": "https://grafxkid.itch.io/",
+      "review_status": "approved-cc0"
+    },
+    {
+      "id": "grafxkid-sprite-pack-5",
+      "title": "Grafxkid Sprite Pack 5",
+      "path": "grafxkid-sprite-pack-5/2D",
+      "artist": "GrafxKid",
+      "domain": "characters",
+      "style_tags": [
+        "stylized",
+        "limited-palette",
+        "retro"
+      ],
+      "concept_tags": [
+        "characters",
+        "animation"
+      ],
+      "ambience_tags": [
+        "arcade",
+        "retro"
+      ],
+      "source_url": "https://grafxkid.itch.io/",
+      "review_status": "approved-cc0"
+    },
+    {
+      "id": "ninja-adventure",
+      "title": "Ninja Adventure",
+      "path": "ninja-adventure/2D",
+      "artist": "Pixel-Boy + AAA",
+      "domain": "rpg",
+      "style_tags": [
+        "top-down",
+        "16px",
+        "bright"
+      ],
+      "concept_tags": [
+        "characters",
+        "enemies",
+        "tiles",
+        "items",
+        "ui"
+      ],
+      "ambience_tags": [
+        "adventure",
+        "whimsical"
+      ],
+      "source_url": "https://pixel-boy.itch.io/ninja-adventure-asset-pack",
+      "review_status": "approved-cc0"
+    },
+    {
+      "id": "puny-characters",
+      "title": "Puny Characters",
+      "path": "puny-characters/2D",
+      "artist": "Shade",
+      "domain": "rpg",
+      "style_tags": [
+        "top-down",
+        "16px",
+        "cozy"
+      ],
+      "concept_tags": [
+        "characters",
+        "animation"
+      ],
+      "ambience_tags": [
+        "pastoral",
+        "cozy",
+        "whimsical"
+      ],
+      "source_url": "https://merchant-shade.itch.io/",
+      "review_status": "approved-cc0"
+    },
+    {
+      "id": "puny-monsters",
+      "title": "Puny Monsters",
+      "path": "puny-monsters/2D",
+      "artist": "Shade",
+      "domain": "rpg",
+      "style_tags": [
+        "top-down",
+        "16px",
+        "cozy"
+      ],
+      "concept_tags": [
+        "monsters",
+        "characters",
+        "animation"
+      ],
+      "ambience_tags": [
+        "pastoral",
+        "cozy",
+        "whimsical"
+      ],
+      "source_url": "https://merchant-shade.itch.io/",
+      "review_status": "approved-cc0"
+    },
+    {
+      "id": "shade-puny-world",
+      "title": "Shade Puny World",
+      "path": "shade-puny-world/2D",
+      "artist": "Shade",
+      "domain": "rpg",
+      "style_tags": [
+        "top-down",
+        "16px",
+        "cozy"
+      ],
+      "concept_tags": [
+        "terrain",
+        "tiles",
+        "environment"
+      ],
+      "ambience_tags": [
+        "pastoral",
+        "cozy",
+        "whimsical"
+      ],
+      "source_url": "https://merchant-shade.itch.io/",
+      "review_status": "approved-cc0"
+    },
+    {
+      "id": "favabeans-1-bit-graveyard",
+      "title": "Favabeans 1 Bit Graveyard",
+      "path": "favabeans-1-bit-graveyard/2D",
+      "artist": "Fava Beans",
+      "domain": "dungeon",
+      "style_tags": [
+        "monochrome",
+        "1bit",
+        "graphic"
+      ],
+      "concept_tags": [
+        "enemies",
+        "terrain",
+        "ui"
+      ],
+      "ambience_tags": [
+        "horror",
+        "retro",
+        "graveyard"
+      ],
+      "source_url": "https://opengameart.org/content/1-bit-graveyard-pixel-art-asset-pack",
+      "review_status": "approved-cc0"
+    },
+    {
+      "id": "delta-pix-realms-skeletons",
+      "title": "Delta Pix Realms Skeletons",
+      "path": "delta-pix-realms-skeletons/2D",
+      "artist": "Delta",
+      "domain": "characters",
+      "style_tags": [
+        "detailed",
+        "64px",
+        "animated"
+      ],
+      "concept_tags": [
+        "monsters",
+        "animation"
+      ],
+      "ambience_tags": [
+        "dark",
+        "fantasy"
+      ],
+      "source_url": "https://deltasquib.itch.io/pix-realms-skeleton-pack-1",
+      "review_status": "approved-cc0"
+    },
+    {
+      "id": "notjam-haunted-hotel",
+      "title": "Notjam Haunted Hotel",
+      "path": "notjam-haunted-hotel/2D",
+      "artist": "Not Jam",
+      "domain": "dungeon",
+      "style_tags": [
+        "8px",
+        "limited-palette"
+      ],
+      "concept_tags": [
+        "terrain",
+        "monsters",
+        "ui"
+      ],
+      "ambience_tags": [
+        "horror",
+        "cozy"
+      ],
+      "source_url": "https://not-jam.itch.io/",
+      "review_status": "approved-cc0"
+    },
+    {
+      "id": "vaca-roxa-old-west",
+      "title": "Vaca Roxa Old West",
+      "path": "vaca-roxa-old-west/2D",
+      "artist": "Estúdio Vaca Roxa",
+      "domain": "environment",
+      "style_tags": [
+        "top-down",
+        "retro"
+      ],
+      "concept_tags": [
+        "characters",
+        "buildings",
+        "terrain"
+      ],
+      "ambience_tags": [
+        "western",
+        "desert"
+      ],
+      "source_url": "https://bakudas.itch.io/",
+      "review_status": "approved-cc0"
+    },
+    {
+      "id": "kenney-1-bit-pack",
+      "title": "Kenney 1 Bit Pack",
+      "path": "kenney-1-bit-pack/2D",
+      "artist": "Kenney",
+      "domain": "ui",
+      "style_tags": [
+        "simple",
+        "clean",
+        "retro"
+      ],
+      "concept_tags": [
+        "icons",
+        "objects",
+        "terrain"
+      ],
+      "ambience_tags": [
+        "monochrome",
+        "retro"
+      ],
+      "source_url": "https://kenney.nl/assets",
+      "review_status": "approved-cc0"
+    },
+    {
+      "id": "kenney-pico-8-city",
+      "title": "Kenney Pico 8 City",
+      "path": "kenney-pico-8-city/2D",
+      "artist": "Kenney",
+      "domain": "environment",
+      "style_tags": [
+        "simple",
+        "clean",
+        "retro"
+      ],
+      "concept_tags": [
+        "buildings",
+        "roads",
+        "characters"
+      ],
+      "ambience_tags": [
+        "urban",
+        "retro"
+      ],
+      "source_url": "https://kenney.nl/assets",
+      "review_status": "approved-cc0"
+    },
+    {
+      "id": "kenney-pico-8-platformer",
+      "title": "Kenney Pico 8 Platformer",
+      "path": "kenney-pico-8-platformer/2D",
+      "artist": "Kenney",
+      "domain": "platformer",
+      "style_tags": [
+        "simple",
+        "clean",
+        "retro"
+      ],
+      "concept_tags": [
+        "characters",
+        "tiles",
+        "terrain"
+      ],
+      "ambience_tags": [
+        "retro",
+        "playful"
+      ],
+      "source_url": "https://kenney.nl/assets",
+      "review_status": "approved-cc0"
+    },
+    {
+      "id": "kenney-pixel-platformer",
+      "title": "Kenney Pixel Platformer",
+      "path": "kenney-pixel-platformer/2D",
+      "artist": "Kenney",
+      "domain": "platformer",
+      "style_tags": [
+        "simple",
+        "clean",
+        "retro"
+      ],
+      "concept_tags": [
+        "terrain",
+        "characters"
+      ],
+      "ambience_tags": [
+        "playful",
+        "fantasy"
+      ],
+      "source_url": "https://kenney.nl/assets",
+      "review_status": "approved-cc0"
+    },
+    {
+      "id": "kenney-pixel-shmup",
+      "title": "Kenney Pixel Shmup",
+      "path": "kenney-pixel-shmup/2D",
+      "artist": "Kenney",
+      "domain": "space",
+      "style_tags": [
+        "simple",
+        "clean",
+        "retro"
+      ],
+      "concept_tags": [
+        "spaceships",
+        "vehicles",
+        "effects"
+      ],
+      "ambience_tags": [
+        "sci-fi",
+        "arcade"
+      ],
+      "source_url": "https://kenney.nl/assets",
+      "review_status": "approved-cc0"
+    },
+    {
+      "id": "kenney-pixel-vehicle-pack",
+      "title": "Kenney Pixel Vehicle Pack",
+      "path": "kenney-pixel-vehicle-pack/2D",
+      "artist": "Kenney",
+      "domain": "vehicles",
+      "style_tags": [
+        "simple",
+        "clean",
+        "retro"
+      ],
+      "concept_tags": [
+        "vehicles",
+        "characters"
+      ],
+      "ambience_tags": [
+        "urban",
+        "retro"
+      ],
+      "source_url": "https://kenney.nl/assets",
+      "review_status": "approved-cc0"
+    },
+    {
+      "id": "kenney-pattern-pack-pixel",
+      "title": "Kenney Pattern Pack Pixel",
+      "path": "kenney-pattern-pack-pixel/2D",
+      "artist": "Kenney",
+      "domain": "textures",
+      "style_tags": [
+        "simple",
+        "clean",
+        "retro"
+      ],
+      "concept_tags": [
+        "patterns",
+        "tiles"
+      ],
+      "ambience_tags": [
+        "abstract",
+        "graphic"
+      ],
+      "source_url": "https://kenney.nl/assets",
+      "review_status": "approved-cc0"
+    },
+    {
+      "id": "kenney-rts-medieval-pixel",
+      "title": "Kenney Rts Medieval Pixel",
+      "path": "kenney-rts-medieval-pixel/2D",
+      "artist": "Kenney",
+      "domain": "rpg",
+      "style_tags": [
+        "simple",
+        "clean",
+        "retro"
+      ],
+      "concept_tags": [
+        "terrain",
+        "characters",
+        "buildings"
+      ],
+      "ambience_tags": [
+        "medieval",
+        "strategy"
+      ],
+      "source_url": "https://kenney.nl/assets",
+      "review_status": "approved-cc0"
+    },
+    {
+      "id": "kenney-ui-pack-pixel-adventure",
+      "title": "Kenney Ui Pack Pixel Adventure",
+      "path": "kenney-ui-pack-pixel-adventure/2D",
+      "artist": "Kenney",
+      "domain": "ui",
+      "style_tags": [
+        "simple",
+        "clean",
+        "retro"
+      ],
+      "concept_tags": [
+        "ui",
+        "icons"
+      ],
+      "ambience_tags": [
+        "fantasy",
+        "playful"
+      ],
+      "source_url": "https://kenney.nl/assets",
+      "review_status": "approved-cc0"
+    }
+  ],
+  "notes": [
+    "Each source pack must contain CC0 license text at its pinned revision; missing or inconsistent packs fail closed.",
+    "Do not include metadata/thumbnails, 3D, preview, screenshots, audio, or large-scale synthetic pixel atlas packs.",
+    "Style, concept and ambience tags are pack-level human catalog annotations, not precise labels for individual frames.",
+    "This is a vetted candidate registry; each image still requires actual extraction, validation and audit."
+  ]
+}

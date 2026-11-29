@@ -1,0 +1,63 @@
+name: Multi-artist CC0 style-holdout pilot
+on:
+  push:
+    paths:
+      - '.github/workflows/multistyle-pilot.yml'
+  workflow_dispatch:
+jobs:
+  audit-collect-export:
+    runs-on: ubuntu-latest
+    timeout-minutes: 55
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Install dataset tools
+        run: python -m pip install -e .
+      - name: Pin and sparsely download six CC0 artists
+        run: |
+          bash scripts_sparse_fetch_multistyle.sh "$RUNNER_TEMP/pixelagi-community-source" \
+            0x72-dungeon-tileset-ii \
+            ansimuz-gothicvania-cemetery \
+            pixel-adventure \
+            foozle-spire-tileset \
+            grafxkid-rocky-roads \
+            shade-puny-world \
+            favabeans-1-bit-graveyard
+      - name: License gated source ingestion
+        run: |
+          pixelagi-data ingest-multistyle \
+            --source-root "$RUNNER_TEMP/pixelagi-community-source" \
+            --pack-ids '0x72-dungeon-tileset-ii,ansimuz-gothicvania-cemetery,pixel-adventure,foozle-spire-tileset,grafxkid-rocky-roads,shade-puny-world,favabeans-1-bit-graveyard' \
+            --max-images-per-pack 64
+          pixelagi-data audit-multistyle
+      - name: Generate SFT tasks by independent artist
+        run: |
+          pixelagi-data make-sft --manifest data/multistyle/manifest.jsonl --output data/multistyle/sft --split train --per-image 12
+          pixelagi-data make-sft --manifest data/multistyle/manifest.jsonl --output data/multistyle/sft --split val --per-image 12
+          pixelagi-data make-sft --manifest data/multistyle/manifest.jsonl --output data/multistyle/sft --split test --per-image 12
+          pixelagi-data preview --manifest data/multistyle/manifest.jsonl --output data/multistyle/contact.png --max-items 64
+      - name: Assert actual diversity (do not mislabel small pilots as complete)
+        run: |
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          r=json.loads(Path('data/multistyle/ingestion_report.json').read_text())
+          assert r['unique_artists'] >= 5, r
+          assert r['unique_images'] >= 45, r
+          assert r['packs_successful'] >= 5, r
+          assert all(r['artist_per_split'][s] for s in ('train','val','test')),r
+          assert not r['failures'],r
+          print('Diversity gate passed:',r['unique_artists'],'artists',r['unique_images'],'images')
+          PY
+          pixelagi-data baseline-bench --tasks data/multistyle/sft/val-00000.jsonl
+          pixelagi-data baseline-bench --tasks data/multistyle/sft/test-00000.jsonl
+      - uses: actions/upload-artifact@v4
+        with:
+          name: pixelagi-multistyle-cc0-pilot
+          path: data/multistyle/
+          retention-days: 30
+          if-no-files-found: error
