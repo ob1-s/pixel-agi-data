@@ -4,7 +4,7 @@ import json
 from pathlib import Path
 from PIL import Image
 from pixelagi_data.sft import build_sft, decode_palette_rows, palette_rows, render_input, materialize_view
-from pixelagi_data.bench import baseline_report, score_prediction, apply_tile
+from pixelagi_data.bench import baseline_report, score_prediction, apply_tile, evaluate_predictions
 from pixelagi_data.core import jsonl_read, normalize_transparency
 from pixelagi_data.ingest import index_examples
 
@@ -46,6 +46,25 @@ class SFTTests(unittest.TestCase):
             report=baseline_report(ROOT,out/'val'/b['shards'][0])
             self.assertLess(report['no_op_patch_exact'],1)
             self.assertEqual(report['oracle_patch_exact'],1)
+
+    def test_model_submission_missing_invalid_and_oracle(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            out=Path(tmp)
+            result=build_sft(ROOT,ROOT/'examples/manifest.jsonl',out,per_image=4,split='val')
+            tasks=jsonl_read(out/'val-00000.jsonl')
+            submissions=out/'predictions.jsonl'
+            submissions.write_text('\n'.join([
+                json.dumps({'id':tasks[0]['id'],'action':tasks[0]['assistant'],'output_tokens':43}),
+                json.dumps({'id':tasks[1]['id'],'action':{'tool':'tile','x':-1,'y':0,'colors':[],'symbol_width':1,'rows':['0']}}),
+            ])+'\n')
+            report=evaluate_predictions(ROOT,out/'val-00000.jsonl',submissions)
+            self.assertEqual(report['tasks'],4)
+            self.assertEqual(report['valid'],1)
+            self.assertEqual(report['invalid'],1)
+            self.assertEqual(report['missing'],2)
+            self.assertGreater(report['mean_patch_rgba_exact'],0)
+            self.assertLessEqual(report['mean_patch_rgba_exact'],0.25)
+            self.assertEqual(report['mean_reported_output_tokens'],43.0)
 
     def test_seed_determinism(self):
         with tempfile.TemporaryDirectory() as tmp:
