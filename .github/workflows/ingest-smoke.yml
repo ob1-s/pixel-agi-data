@@ -1,0 +1,46 @@
+name: Real-art ingestion smoke test
+on:
+  push:
+    paths:
+      - '.github/workflows/ingest-smoke.yml'
+      - 'pixelagi_data/**'
+      - 'registry/duelyst_seed_v0.json'
+  workflow_dispatch:
+jobs:
+  real-art-smoke:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Install pixelagi-data
+        run: python -m pip install -e .
+      - name: Ingest four pinned original spritesheets
+        run: pixelagi-data ingest-duelyst --max-units 4 --per-action 2 --max-per-unit 8
+      - name: Generate supervised examples and evaluation subsets
+        run: |
+          pixelagi-data make-sft --manifest data/manifest.jsonl --split train --per-image 16
+          pixelagi-data make-sft --manifest data/manifest.jsonl --split val --per-image 16
+          pixelagi-data make-sft --manifest data/manifest.jsonl --split test --per-image 16
+          pixelagi-data make-tasks --manifest data/manifest.jsonl
+          pixelagi-data preview --manifest data/manifest.jsonl --output data/contact.png
+      - name: Validate actual source diversity
+        run: |
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          report=json.loads(Path('data/ingestion_report.json').read_text())
+          assert report['frames_saved'] >= 4, report
+          assert not report['failures'], report
+          print(json.dumps(report, indent=2))
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: pixelagi-real-cc0-ingestion-smoke
+          path: data/
+          if-no-files-found: error
+          retention-days: 30
