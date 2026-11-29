@@ -94,13 +94,20 @@ For research-grade evaluation, freeze an entirely unseen character/asset-family 
 
 See [SFT_AND_BENCH](docs/SFT_AND_BENCH.md).
 
-## Expanded source catalog
+## Multi-artist, multi-domain v1 (Nov 29, 2026)
 
-A second [pinned catalog](registry/duelyst_catalog_v1.json) contains **499 verified paired atlas+metadata filenames** discovered from the first GitHub directory listing (an API-capped page). This is **metadata, not downloaded examples**, and does not imply every sheet has passed per-frame validation. Source revision is fixed; the 32-unit curated seed remains the default.
+Our initial Duelyst-only benchmark proved the renderer and repair SFT task mechanics, but is **one studio / one visual domain**. The new [multi-artist registry](registry/multistyle_cc0_v1.json) catalogues **40 CC0 candidate packs from 12 independent creators**. Categories include monochrome and 1-bit icons, detailed fantasy, gothic horror, sunny platformers, ambient parallax scenes, top-down RPG and towns, sci-fi, nature, UI, effects and textures.
+
+The live pilot has a [dedicated GitHub workflow](.github/workflows/multistyle-pilot.yml), and a separate [expanded build](.github/workflows/multistyle-expanded.yml) uses **hard per-pack LFS object and byte budgets**. Only source packs carrying independently verified CC0 license files are admitted; it intentionally does **not** inherit a blanket license from the mixed-license upstream asset repository. Source artwork and synthesized pixel repair tasks are counted separately, and author-level validation/test splits are disjoint from training. See [protocol](docs/MULTISTYLE.md) for rights checks, limitations, and benchmark design.
 
 ```bash
-pixelagi-data ingest-duelyst --catalog registry/duelyst_catalog_v1.json --max-units 128
-pixelagi-data make-sft --manifest data/manifest.jsonl --split train --per-image 32
+# Download only some curated, explicitly CC0 source PNGs, not the whole upstream asset repository.
+PIXELAGI_LFS_FILES_PER_PACK=35 PIXELAGI_LFS_MIB_PER_PACK=5 \
+  bash scripts_sparse_fetch_multistyle.sh /tmp/cc0-originals \
+  0x72-dungeon-tileset-ii ansimuz-gothicvania-cemetery pixel-adventure
+pixelagi-data ingest-multistyle --source-root /tmp/cc0-originals \
+  --pack-ids 0x72-dungeon-tileset-ii,ansimuz-gothicvania-cemetery,pixel-adventure
+pixelagi-data audit-multistyle
 ```
 
-The manual GitHub Actions builder allows choosing `expanded` and 128/499 units. Inspect its failed-unit report before declaring a dataset usable. At 8 frames per unit and 32 tasks per frame, the **theoretical cap** for 499 units is ~127K tasks, not 10M; real counts will be lower due to deduplication and missing frames. To reach 10M responsibly, add *many more distinct licensed art sources* rather than hammering the same handful of sprites with randomized corruption.
+**Do not label this as 10 million independently created examples.** We target 10M supervised *edit tasks* over a large, deduplicated, permissioned source-art corpus, with independent artist and concept holdouts. A baseline model still needs to be trained; no SFT improvement is claimed.

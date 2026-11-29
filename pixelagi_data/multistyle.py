@@ -9,6 +9,7 @@ from __future__ import annotations
 import hashlib
 import json
 import random
+import re
 from collections import Counter, defaultdict
 from pathlib import Path
 from PIL import Image, UnidentifiedImageError
@@ -71,19 +72,37 @@ def _candidates(pack_dir: Path, *, seed: str):
         keys = next_keys
 
 
-def frame_slices(image: Image.Image, spec: dict):
-    # Optional explicit regular-grid extraction; never guess tile boundaries.
-    tile = spec.get('tile_size')
-    if not tile:
+def frame_slices(image: Image.Image, spec: dict, rel_path: str = '', max_per_file: int = 24):
+    """Split real, REGULAR sprite sheets, not painted scenes or guessed object boxes.
+
+    A filename such as `Run (32x32).png` supplies explicit frame dimensions.
+    Otherwise only unambiguous horizontal animation strips and *named* tileset
+    atlases are sliced. Provenance stores both the original image and pixel bbox.
+    """
+    name = Path(rel_path).name.lower()
+    meta = re.search(r'\((\d{1,3})x(\d{1,3})\)', name)
+    tw = th = 0
+    if meta:
+        tw, th = map(int, meta.groups())
+    elif spec.get('tile_size') and spec.get('tile_filename_substring','').lower() in name:
+        tw = th = int(spec['tile_size'])
+    elif 'tileset' in name and min(image.size) >= 256 and max(image.size) <= 2048:
+        tw = th = 32
+    elif (image.width >= image.height * 3 and image.height <= 128 and
+          ('spritesheet' in rel_path.lower() or image.width % image.height == 0)):
+        tw = th = image.height
+    if not (8 <= tw <= 128 and 8 <= th <= 128 and image.width % tw == 0 and image.height % th == 0):
         yield None, image
         return
-    tile = int(tile)
-    if tile < 8 or image.width % tile or image.height % tile or image.width * image.height > 2_000_000:
+    boxes = [(x,y,x+tw,y+th) for y in range(0,image.height,th) for x in range(0,image.width,tw)]
+    if len(boxes) <= 1:
         yield None, image
         return
-    for y in range(0, image.height, tile):
-        for x in range(0, image.width, tile):
-            yield (x, y, x + tile, y + tile), image.crop((x, y, x+tile, y+tile))
+    # Deterministic broad sample of the grid; do not only take the first row.
+    seed=int.from_bytes(hashlib.sha256(rel_path.encode()).digest()[:8], 'big')
+    random.Random(seed).shuffle(boxes)
+    for box in boxes[:max_per_file]:
+        yield box, image.crop(box)
 
 
 def ingest_multistyle(root: Path, source_root: Path, registry_file: Path, *, max_packs=None, max_images_per_pack=75,
@@ -132,11 +151,19 @@ def ingest_multistyle(root: Path, source_root: Path, registry_file: Path, *, max
                     continue
                 # Explicit named-grid extraction only, never resize a real sprite to fake extra data.
                 tile_mode = spec.get('tile_size') if spec.get('tile_filename_substring', '').lower() in file.name.lower() else None
-                for box, img in frame_slices(image, {'tile_size': tile_mode}):
+                for box, img in frame_slices(image, {'tile_size': tile_mode}, str(file.relative_to(packdir))):
                     if saved >= max_images_per_pack:
                         break
                     if img.width > 1024 or img.height > 1024:
                         continue
+                    # Remove empty transparent padding while retaining the exact
+                    # original file + sub-frame coordinates in provenance.
+                    alpha_bbox = img.getchannel('A').getbbox()
+                    if not alpha_bbox: continue
+                    padding = 2
+                    crop_bbox=(max(0,alpha_bbox[0]-padding),max(0,alpha_bbox[1]-padding),
+                               min(img.width,alpha_bbox[2]+padding),min(img.height,alpha_bbox[3]+padding))
+                    img=img.crop(crop_bbox)
                     st = stats(img)
                     if st['foreground_pixels'] < 12 or st['colors_rgba'] > 2048:
                         continue
@@ -162,6 +189,7 @@ def ingest_multistyle(root: Path, source_root: Path, registry_file: Path, *, max
                                    'mirror_revision': source['revision'], 'mirror_file': str(rel),
                                    'source_license_file': str(licfile.relative_to(source_root)), 'source_license_sha256': lic_hash,
                                    'original_file_sha256': sha256(file.read_bytes()), 'source_frame_bbox': list(box) if box else None,
+                                   'normalized_crop_bbox': list(crop_bbox),
                                    'provenance_status': 'pack-rights-verified; file-human-authorship-inherited-from-pack'},
                         'stats': st,
                         'task_provenance': 'art-human-made; future SFT corrections are synthetic'

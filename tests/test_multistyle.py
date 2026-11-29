@@ -69,3 +69,45 @@ class MultistyleTests(unittest.TestCase):
             verify_pack(p,self.upstream,{})
 
 if __name__ == '__main__': unittest.main()
+
+class GalleryTests(unittest.TestCase):
+    def test_multistyle_gallery_interleaves_artists(self):
+        from pixelagi_data.preview import contact_sheet
+        with tempfile.TemporaryDirectory() as d:
+            root=Path(d)
+            (root/'tmp').mkdir()
+            records=[]
+            for artist in ('A','B','C'):
+                for i in range(12):
+                    im=Image.new('RGBA',(24,24),(i*20,40,80,255))
+                    out=f'{artist}{i}.png'
+                    im.save(root/'tmp'/out)
+                    records.append({'artist':artist,'unit_id':artist,'pack_id':'x','image':out,'stats':{'width':24,'height':24,'colors_rgba':1}})
+            manifest=root/'tmp'/'manifest.jsonl'
+            manifest.write_text(''.join(json.dumps(x)+'\n' for x in records))
+            target=root/'grid.png'
+            contact_sheet(root,manifest,target,max_items=9,columns=3)
+            with Image.open(target) as rendered:
+                self.assertEqual(rendered.size,(660,732))
+
+class FrameSlicingTests(unittest.TestCase):
+    def test_explicit_animation_strip(self):
+        from pixelagi_data.multistyle import frame_slices
+        im=Image.new('RGBA',(224,32),(10,50,60,255))
+        frames=list(frame_slices(im,{},'hero/Run (32x32).png'))
+        self.assertEqual(len(frames),7)
+        self.assertEqual({a.size for _,a in frames},{(32,32)})
+
+    def test_scene_not_sliced_as_animation(self):
+        from pixelagi_data.multistyle import frame_slices
+        im=Image.new('RGBA',(384,224),(10,50,60,255))
+        frames=list(frame_slices(im,{},'Environment/background.png'))
+        self.assertEqual(len(frames),1)
+        self.assertIsNone(frames[0][0])
+
+    def test_tileset_slices_spread_across_sheet(self):
+        from pixelagi_data.multistyle import frame_slices
+        im=Image.new('RGBA',(512,512),(10,50,60,255))
+        frames=list(frame_slices(im,{},'Tileset/grass tileset.png'))
+        self.assertEqual(len(frames),24)
+        self.assertGreater(len({b[1] for b,_ in frames}),6)

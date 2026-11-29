@@ -17,7 +17,7 @@ jobs:
           python-version: '3.11'
       - name: Install dataset tools
         run: python -m pip install -e .
-      - name: Pin and sparsely download six CC0 artists
+      - name: Bounded sparse pull of seven independently licensed CC0 packs
         run: |
           bash scripts_sparse_fetch_multistyle.sh "$RUNNER_TEMP/pixelagi-community-source" \
             0x72-dungeon-tileset-ii \
