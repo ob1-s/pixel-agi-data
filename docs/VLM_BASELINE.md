@@ -66,9 +66,12 @@ pip install -e .
 python scripts/train_qwen_vlm.py --root /path/to/artifact-root --dry-run
 
 # Requires a CUDA GPU + separately installed modern compatible libraries:
-pip install 'trl>=0.29' 'transformers>=4.57' datasets peft accelerate
+# Install a TESTED compatible stack and record exact versions/commits.
+# Qwen3.5's model card currently recommends the latest Transformers; do not assume
+# transformers>=4.57 suffices. See docs/TRAINING_PROTOCOL_2026-11.md.
+pip install -U trl transformers datasets peft accelerate
 python scripts/train_qwen_vlm.py --root /path/to/artifact-root \
-  --train --model Qwen/Qwen3.5-0.8B --max-train 512 --max-steps 100
+  --train --allow-unvalidated-smoke --model Qwen/Qwen3.5-0.8B --max-train 512 --max-steps 100
 ```
 
 Download the expanded corpus artifact and extract its `frames/` and `sft/` entries into `data/multistyle/` inside the specified root first. `--dry-run` has been executed against the actual artifact; **GPU fine-tuning has not**. Before announcing a model win, run zero-shot and LoRA inference on exactly the same creator-held-out benchmark and submit both sets of actions through `pixelagi-data eval-predictions`.
