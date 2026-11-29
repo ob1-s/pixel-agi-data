@@ -93,3 +93,14 @@ Current local tests: **12/12 pass** (includes lossless palette-grid roundtrip, d
 For research-grade evaluation, freeze an entirely unseen character/asset-family holdout before training, and later add source/artist-holdout splits. The `bench.py` evaluator measures **patch RGBA exact-match**, foreground match and **alpha IoU**, plus preservation outside edited regions and action bytes. Always report do-nothing and oracle bounds; oracle performance is *not* a model result.
 
 See [SFT_AND_BENCH](docs/SFT_AND_BENCH.md).
+
+## Expanded source catalog
+
+A second [pinned catalog](registry/duelyst_catalog_v1.json) contains **499 verified paired atlas+metadata filenames** discovered from the first GitHub directory listing (an API-capped page). This is **metadata, not downloaded examples**, and does not imply every sheet has passed per-frame validation. Source revision is fixed; the 32-unit curated seed remains the default.
+
+```bash
+pixelagi-data ingest-duelyst --catalog registry/duelyst_catalog_v1.json --max-units 128
+pixelagi-data make-sft --manifest data/manifest.jsonl --split train --per-image 32
+```
+
+The manual GitHub Actions builder allows choosing `expanded` and 128/499 units. Inspect its failed-unit report before declaring a dataset usable. At 8 frames per unit and 32 tasks per frame, the **theoretical cap** for 499 units is ~127K tasks, not 10M; real counts will be lower due to deduplication and missing frames. To reach 10M responsibly, add *many more distinct licensed art sources* rather than hammering the same handful of sprites with randomized corruption.
