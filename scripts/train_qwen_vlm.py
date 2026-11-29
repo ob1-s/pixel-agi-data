@@ -41,10 +41,13 @@ def main(argv=None):
     p.add_argument('--max-train',type=int,default=512)
     p.add_argument('--max-steps',type=int,default=100)
     p.add_argument('--dry-run',action='store_true',help='Validate dataset, without downloading model or using GPU')
-    p.add_argument('--train',action='store_true',help='Opt in to actual GPU LoRA training')
+    p.add_argument('--train',action='store_true',help='Opt in to GPU training (UNVALIDATED SMOKE ONLY)')
+    p.add_argument('--allow-unvalidated-smoke',action='store_true',help='Explicitly allow unvalidated GPU engineering smoke test; never report as controlled SFT')
     args=p.parse_args(argv)
     if not args.dry_run and not args.train:
         p.error('Choose --dry-run or --train explicitly')
+    if args.train and not args.allow_unvalidated_smoke:
+        p.error('GPU recipe is UNVALIDATED. Read docs/TRAINING_PROTOCOL_2026-11.md and GitHub issue #1. Only for an engineering smoke test pass --allow-unvalidated-smoke explicitly; no benchmark claims permitted.')
     if args.max_train<1 or args.max_steps<1:
         p.error('max-train and max-steps must be positive')
     root=args.root.resolve()
@@ -69,6 +72,7 @@ def main(argv=None):
         raise SystemExit('GPU mode requires current transformers, datasets, peft and trl packages') from exc
     if not torch.cuda.is_available():
         raise SystemExit('GPU mode requires CUDA; use --dry-run to validate data')
+    print('WARNING: UNVALIDATED TRAINING PROTOTYPE, ENGINEERING SMOKE TEST ONLY. No checkpoint is benchmark-qualified.')
     inputs=list(records(root,args.train_shards,args.max_train))
     if not inputs:
         raise SystemExit('No eligible training data')
