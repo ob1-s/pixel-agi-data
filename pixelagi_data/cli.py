@@ -7,7 +7,7 @@ from .ingest import build_duelyst, index_examples
 from .curriculum import make_tasks
 from .preview import contact_sheet
 from .sft import build_sft, materialize_view
-from .bench import baseline_report
+from .bench import baseline_report, evaluate_predictions
 
 
 def main(argv=None):
@@ -16,7 +16,6 @@ def main(argv=None):
     sub = parser.add_subparsers(dest="command", required=True)
     sub.add_parser("index-examples")
     ingest = sub.add_parser("ingest-duelyst")
-    ingest.add_argument("--catalog", type=Path, default=Path("registry/duelyst_seed_v0.json"))
     ingest.add_argument("--max-units", type=int, default=32)
     ingest.add_argument("--per-action", type=int, default=2)
     ingest.add_argument("--max-per-unit", type=int, default=8)
@@ -32,6 +31,10 @@ def main(argv=None):
     sft.add_argument("--shard-size", type=int, default=10000)
     bench = sub.add_parser("baseline-bench")
     bench.add_argument("--tasks", type=Path, default=Path("data/sft/val-00000.jsonl"))
+    model = sub.add_parser("eval-predictions")
+    model.add_argument("--tasks", type=Path, required=True)
+    model.add_argument("--predictions", type=Path, required=True)
+    model.add_argument("--maximum", type=int, default=None)
     sheet = sub.add_parser("preview")
     sheet.add_argument("--manifest", type=Path, default=Path("examples/manifest.jsonl"))
     sheet.add_argument("--output", type=Path, default=Path("examples/preview/contact.png"))
@@ -41,7 +44,7 @@ def main(argv=None):
     if args.command == "index-examples":
         result = index_examples(root)
     elif args.command == "ingest-duelyst":
-        result = build_duelyst(root, root / args.catalog,
+        result = build_duelyst(root, root / "registry" / "duelyst_seed_v0.json",
                                max_units=args.max_units, per_action=args.per_action,
                                max_per_unit=args.max_per_unit)
     elif args.command == "make-tasks":
@@ -53,6 +56,8 @@ def main(argv=None):
                            shard_size=args.shard_size, max_records=args.max_records)
     elif args.command == "baseline-bench":
         result = baseline_report(root, (root / args.tasks).resolve())
+    elif args.command == "eval-predictions":
+        result = evaluate_predictions(root, (root / args.tasks).resolve(), (root / args.predictions).resolve(), maximum=args.maximum)
     else:
         manifest = (root / args.manifest).resolve()
         target = (root / args.output).resolve()
