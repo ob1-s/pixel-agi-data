@@ -1,0 +1,43 @@
+[
+  {
+    "id": "duelyst/boss_andromeda/idle/boss_andromeda_idle_000",
+    "unit_id": "boss_andromeda",
+    "path": "examples/references/duelyst_boss_andromeda_idle_000.png",
+    "source": {
+      "author": "Counterplay Games artists",
+      "project": "Duelyst",
+      "license": "CC0-1.0",
+      "canonical_repo": "https://github.com/open-duelyst/duelyst",
+      "original_atlas_path": "app/resources/units/boss_andromeda.png",
+      "mirror_repo": "https://github.com/t73liu/open-duelyst-assets",
+      "mirror_revision": "9fd0a16b611be8c9b991806ec5a6f602aa981823",
+      "frame_name": "boss_andromeda_idle_000.png",
+      "frame_xyxy": [101, 707, 201, 807],
+      "provenance_note": "Exact RGBA frame transcribed from original atlas in preceding reconstruction benchmark"
+    }
+  },
+  {
+    "id": "kenney/pixel_platformer/character_0006",
+    "unit_id": "kenney_character_0006",
+    "path": "examples/references/kenney_character_0006.png",
+    "source": {"author": "Kenney", "project": "Pixel Platformer", "license": "CC0-1.0", "source_page": "https://kenney.nl/assets/pixel-platformer", "source_repo": "https://github.com/eturner58/game-assets", "original_path": "kenney/2D assets/Pixel Platformer/Tiles/Characters/tile_0006.png"}
+  },
+  {
+    "id": "kenney/pixel_platformer/character_0010",
+    "unit_id": "kenney_character_0010",
+    "path": "examples/references/kenney_character_0010.png",
+    "source": {"author": "Kenney", "project": "Pixel Platformer", "license": "CC0-1.0", "source_page": "https://kenney.nl/assets/pixel-platformer", "source_repo": "https://github.com/eturner58/game-assets", "original_path": "kenney/2D assets/Pixel Platformer/Tiles/Characters/tile_0010.png"}
+  },
+  {
+    "id": "kenney/pixel_platformer/terrain_0012",
+    "unit_id": "kenney_terrain_0012",
+    "path": "examples/references/kenney_terrain_0012.png",
+    "source": {"author": "Kenney", "project": "Pixel Platformer", "license": "CC0-1.0", "source_page": "https://kenney.nl/assets/pixel-platformer", "source_repo": "https://github.com/eturner58/game-assets", "original_path": "kenney/2D assets/Pixel Platformer/Tiles/tile_0012.png"}
+  },
+  {
+    "id": "kenney/pixel_platformer/terrain_0062",
+    "unit_id": "kenney_terrain_0062",
+    "path": "examples/references/kenney_terrain_0062.png",
+    "source": {"author": "Kenney", "project": "Pixel Platformer", "license": "CC0-1.0", "source_page": "https://kenney.nl/assets/pixel-platformer", "source_repo": "https://github.com/eturner58/game-assets", "original_path": "kenney/2D assets/Pixel Platformer/Tiles/tile_0062.png"}
+  }
+]

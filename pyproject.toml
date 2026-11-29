@@ -1,0 +1,17 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "pixelagi-data"
+version = "0.1.0"
+description = "Provenance-first, reproducible pixel-art data and evaluation curriculum"
+requires-python = ">=3.10"
+dependencies = ["Pillow>=10,<13"]
+license = {text = "MIT"}
+
+[project.scripts]
+pixelagi-data = "pixelagi_data.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["pixelagi_data*"]

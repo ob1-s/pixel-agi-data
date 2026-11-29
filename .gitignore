@@ -1,0 +1,11 @@
+__pycache__/
+*.pyc
+.pytest_cache/
+.venv/
+cache/
+data/
+*.egg-info/
+.DS_Store
+
+# Generated task images; regenerate with CLI
+examples/tasks/

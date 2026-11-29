@@ -1,0 +1,30 @@
+name: Build CC0 dataset (manual)
+on:
+  workflow_dispatch:
+    inputs:
+      max_units:
+        type: choice
+        options: ['4', '16', '32']
+        default: '32'
+        description: 'How many pinned-source Duelyst units to fetch'
+jobs:
+  fetch-and-export:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: python -m pip install -e .
+      - run: pixelagi-data ingest-duelyst --max-units ${{ inputs.max_units }}
+      - run: pixelagi-data make-tasks --manifest data/manifest.jsonl
+      - run: pixelagi-data preview --manifest data/manifest.jsonl --output data/contact.png
+      - uses: actions/upload-artifact@v4
+        with:
+          name: pixelagi-cc0-duelyst-${{ inputs.max_units }}-units
+          path: data/
+          if-no-files-found: error
+          retention-days: 14

@@ -1,0 +1,218 @@
+"""Streaming pixel-grid SFT examples built from permissioned raster source art.
+
+This is deterministic task synthesis, NOT human-agent trajectory supervision.
+One human-made image can give many supervised local edit tasks. Never count
+these as independent artworks. Images may be rendered on demand by the loader.
+"""
+from __future__ import annotations
+
+import hashlib
+import json
+import math
+import random
+from collections import Counter
+from pathlib import Path
+from PIL import Image
+from .core import jsonl_read, normalize_transparency, stats
+
+ALPHABET = "0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz"
+TASK_MODES = ("erase", "color_shift", "drop_pixels")
+
+
+def _seed(text: str) -> int:
+    return int.from_bytes(hashlib.sha256(text.encode()).digest()[:8], "big")
+
+
+def palette_rows(image: Image.Image, bbox: tuple[int, int, int, int]):
+    """Lossless, locally indexed palette tile; no target pixels in the user prompt."""
+    region = normalize_transparency(image).crop(bbox)
+    colors = [px if px[3] else (0, 0, 0, 0) for px in region.getdata()]
+    palette = list(dict.fromkeys(colors))
+    width = 1 if len(palette) <= len(ALPHABET) else 2
+    if len(palette) > len(ALPHABET) ** 2:
+        raise ValueError("Too many patch colors for two-digit base62")
+    mapping = {color: i for i, color in enumerate(palette)}
+    def encode(i):
+        return ALPHABET[i] if width == 1 else ALPHABET[i // 62] + ALPHABET[i % 62]
+    rows = []
+    for y in range(region.height):
+        rows.append("".join(encode(mapping[colors[y * region.width + x]]) for x in range(region.width)))
+    return {"colors": ["#" + "".join(f"{v:02x}" for v in c) for c in palette], "symbol_width": width, "rows": rows}
+
+
+def decode_palette_rows(encoding: dict) -> Image.Image:
+    """Pure decoder used to check target reconstruction and proposed model outputs."""
+    width = encoding["symbol_width"]
+    pal = [tuple(bytes.fromhex(c.lstrip("#"))) for c in encoding["colors"]]
+    rows = encoding["rows"]
+    if width not in (1, 2) or not rows:
+        raise ValueError("Invalid grid encoding")
+    row_len = len(rows[0])
+    if row_len % width or any(len(r) != row_len for r in rows):
+        raise ValueError("Non-rectangular pixel tile")
+    def read(sym):
+        idx = ALPHABET.index(sym) if width == 1 else ALPHABET.index(sym[0]) * 62 + ALPHABET.index(sym[1])
+        return pal[idx]
+    flat = [read(row[i:i+width]) for row in rows for i in range(0, row_len, width)]
+    image = Image.new("RGBA", (row_len // width, len(rows)))
+    image.putdata(flat)
+    return image
+
+
+def choose_bbox(image: Image.Image, patch: int, rng: random.Random):
+    """Bias patches towards visible content, without selecting only identical centers."""
+    alpha = image.getchannel("A")
+    bounds = alpha.getbbox()
+    if bounds is None:
+        return None
+    size = min(patch, image.width, image.height)
+    px = alpha.load()
+    for _ in range(40):
+        cx = rng.randrange(bounds[0], bounds[2])
+        cy = rng.randrange(bounds[1], bounds[3])
+        x = max(0, min(image.width-size, cx - rng.randrange(size)))
+        y = max(0, min(image.height-size, cy - rng.randrange(size)))
+        if sum(px[xx, yy] > 0 for yy in range(y, y+size) for xx in range(x, x+size)) >= max(2, size // 3):
+            return x, y, x+size, y+size
+    return None
+
+
+def damage(image: Image.Image, bbox: tuple[int,int,int,int], mode: str, salt: int):
+    """Deterministic visual input renderer: only the selected region is changed."""
+    im = normalize_transparency(image).copy()
+    pixels = im.load()
+    x0,y0,x1,y1 = bbox
+    rng = random.Random(salt)
+    for y in range(y0,y1):
+        for x in range(x0,x1):
+            r,g,b,a = pixels[x,y]
+            if mode == "erase":
+                pixels[x,y] = (0,0,0,0)
+            elif mode == "color_shift" and a:
+                pixels[x,y] = (g,b,r,a)
+            elif mode == "drop_pixels" and rng.random() < .55:
+                pixels[x,y] = (0,0,0,0)
+            elif mode not in TASK_MODES:
+                raise ValueError("Bad corruption mode")
+    return im
+
+
+def render_input(root: Path, record: dict) -> Image.Image:
+    """Compute multimodal input from original source + recipe (never from target grid)."""
+    source = normalize_transparency(Image.open(root / record["source_image"]))
+    box = tuple(record["bbox"])
+    return damage(source, box, record["mode"], record["salt"])
+
+
+def _source_path(root: Path, manifest: Path, item: dict):
+    if "image" in item:
+        return manifest.parent / item["image"]
+    return root / item["path"]
+
+
+def build_sft(root: Path, manifest: Path, out: Path, *, per_image: int = 16,
+              patch_sizes=(4, 8, 16), split="train", shard_size=10000,
+              seed="pixelagi-sft-v1", max_records=None) -> dict:
+    """Stream bounded-memory, deterministic SFT task JSONL; never writes duplicate images.
+
+    Output records contain assistant tile target + input rendering recipe. These
+    are NOT ready-made text-only SFT examples: the actual input is a rendered
+    image. Use a multimodal loader; text-only training would leak semantics.
+    """
+    if per_image < 1 or shard_size < 1 or any(p < 2 for p in patch_sizes):
+        raise ValueError("per_image, shard_size and patch sizes must be positive")
+    if split not in ("train", "val", "test"):
+        raise ValueError("Choose a single split")
+    if max_records is not None and max_records < 1:
+        raise ValueError("max_records must be positive")
+    out.mkdir(parents=True, exist_ok=True)
+    manifest_entries = jsonl_read(manifest)
+    selected = [x for x in manifest_entries if x["split"] == split]
+    count = 0
+    groups = set()
+    used_modes = Counter()
+    count_source = Counter()
+    shard = 0
+    fh = None
+    paths = []
+    try:
+        for item in selected:
+            source = _source_path(root, manifest, item)
+            if not source.exists():
+                raise FileNotFoundError(source)
+            image = normalize_transparency(Image.open(source))
+            if image.getchannel("A").getbbox() is None:
+                continue
+            seen = set()  # Eliminate identical (mode, bbox) within each source.
+            attempts = 0
+            emitted = 0
+            rng = random.Random(_seed(seed + "/" + item["id"]))
+            while emitted < per_image and attempts < per_image * 12:
+                if max_records is not None and count >= max_records:
+                    break
+                attempts += 1
+                patch = patch_sizes[rng.randrange(len(patch_sizes))]
+                bbox = choose_bbox(image, patch, rng)
+                if bbox is None:
+                    break
+                mode = TASK_MODES[rng.randrange(len(TASK_MODES))]
+                key = (mode, bbox)
+                if key in seen:
+                    continue
+                seen.add(key)
+                salt = rng.getrandbits(32)
+                region = image.crop(bbox)
+                corrupted = damage(image, bbox, mode, salt)
+                if corrupted.crop(bbox).tobytes() == region.tobytes():
+                    continue
+                tile = palette_rows(image, bbox)
+                label = {"tool": "tile", "x": bbox[0], "y": bbox[1], **tile}
+                record = {
+                    "id": hashlib.sha256(f"{seed}/{item['id']}/{mode}/{bbox}/{salt}".encode()).hexdigest()[:24],
+                    "schema": "pixelagi-sft-v1", "source_id": item["id"], "source_image": str(source.relative_to(root)),
+                    "source_sha256": item["image_sha256"], "unit_id": item["unit_id"],
+                    "split": split, "license": item["source"]["license"], "task": "pixel_patch_repair",
+                    "synthetic_supervision": True, "mode": mode, "bbox": list(bbox), "salt": salt,
+                    "input": {"modality": "image", "render": "pixelagi_data.sft.render_input"},
+                    "instruction": f"Repair the damaged {bbox[2]-bbox[0]}x{bbox[3]-bbox[1]} pixel region at ({bbox[0]},{bbox[1]}). "
+                                   "Return one JSON tile action. Preserve pixels outside the region.",
+                    "assistant": label,
+                }
+                if count % shard_size == 0:
+                    if fh: fh.close()
+                    path = out / f"{split}-{shard:05d}.jsonl"
+                    paths.append(str(path))
+                    fh = path.open("w", encoding="utf-8")
+                    shard += 1
+                fh.write(json.dumps(record, ensure_ascii=False, separators=(",", ":")) + "\n")
+                used_modes[mode] += 1
+                count_source[item["id"]] += 1
+                count += 1
+                emitted += 1
+                groups.add(item["unit_id"])
+            if max_records is not None and count >= max_records:
+                break
+    finally:
+        if fh: fh.close()
+    report = {
+        "split": split, "records": count, "distinct_images": len(count_source),
+        "distinct_units": len(groups), "modes": dict(used_modes), "requested_per_image": per_image,
+        "shards": [Path(p).name for p in paths], "synthetic_supervision": True,
+        "important": "Records are patch tasks, NOT independent original artworks or human trajectories",
+    }
+    (out / f"{split}-report.json").write_text(json.dumps(report, indent=2), encoding="utf-8")
+    return report
+
+
+def materialize_view(root: Path, record: dict, image_out: Path) -> dict:
+    """Adapter for image-conditioned chat SFT; no source/target grid in user turns."""
+    im = render_input(root, record)
+    image_out.parent.mkdir(parents=True, exist_ok=True)
+    im.save(image_out, format="PNG")
+    return {"id": record["id"], "messages": [
+        {"role": "user", "content": [
+            {"type": "image", "image": str(image_out)},
+            {"type": "text", "text": record["instruction"]},
+        ]},
+        {"role": "assistant", "content": json.dumps(record["assistant"], separators=(",", ":"))},
+    ]}
