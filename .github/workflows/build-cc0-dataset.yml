@@ -31,6 +31,17 @@ jobs:
             pixelagi-data ingest-duelyst --max-units ${{ inputs.max_units }}
           fi
       - run: pixelagi-data make-tasks --manifest data/manifest.jsonl
+      - run: pixelagi-data make-sft --manifest data/manifest.jsonl --split train --per-image 16
+      - run: pixelagi-data make-sft --manifest data/manifest.jsonl --split val --per-image 16
+      - run: pixelagi-data make-sft --manifest data/manifest.jsonl --split test --per-image 16
+      - name: Run held-out smoke benchmarks
+        run: |
+          if [ -f data/sft/val-00000.jsonl ]; then
+            pixelagi-data baseline-bench --tasks data/sft/val-00000.jsonl
+          fi
+          if [ -f data/sft/test-00000.jsonl ]; then
+            pixelagi-data baseline-bench --tasks data/sft/test-00000.jsonl
+          fi
       - run: pixelagi-data preview --manifest data/manifest.jsonl --output data/contact.png
       - uses: actions/upload-artifact@v4
         with:
