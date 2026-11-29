@@ -70,3 +70,57 @@ def baseline_report(root:Path, tasks_file:Path, maximum=500):
             "oracle_patch_exact":mean("patch_rgba_exact","oracle"),
             "oracle_action_bytes":round(sum(r["oracle"]["action_bytes"] for r in records)/len(records),1),
             "note":"Oracle receives reference pixels in label; it is an upper bound, NOT model performance."}
+
+
+def evaluate_predictions(root: Path, tasks_file: Path, predictions_file: Path, maximum: int | None = None) -> dict:
+    """Score a JSONL VLM submission. Invalid/missing predictions score zero, never disappear.
+
+    Each prediction: {"id":"task-id", "action":{"tool":"tile",...},
+                      "output_tokens":123}.
+    """
+    from collections import defaultdict
+    tasks = jsonl_read(tasks_file)
+    if any(x["split"] not in ("val", "test") for x in tasks):
+        raise ValueError("Model benchmark must contain only held-out tasks")
+    predictions = jsonl_read(predictions_file)
+    by_id = {}
+    for p in predictions:
+        if p.get("id") in by_id:
+            raise ValueError("Duplicate model prediction: " + str(p["id"]))
+        by_id[p["id"]] = p
+    stats = defaultdict(list)
+    bad, missing, valid = 0, 0, 0
+    for t in tasks[:maximum]:
+        candidate = by_id.get(t["id"])
+        if candidate is None:
+            missing += 1
+            result = {}
+        else:
+            try:
+                action = candidate["action"]
+                if isinstance(action, str):
+                    action = json.loads(action)
+                result = score_prediction(root, t, action)
+                valid += 1
+            except (ValueError, TypeError, KeyError, IndexError, AttributeError, json.JSONDecodeError):
+                bad += 1
+                result = {}
+        for name in ("patch_rgba_exact", "foreground_exact", "alpha_iou"):
+            stats[name].append(result.get(name, 0.0))
+        stats["outside_unchanged"].append(float(result.get("outside_unchanged", False)))
+        stats["action_bytes"].append(result.get("action_bytes", 0))
+        if candidate and isinstance(candidate.get("output_tokens"), int):
+            stats["reported_output_tokens"].append(candidate["output_tokens"])
+    total = len(stats["patch_rgba_exact"])
+    if not total:
+        raise ValueError("No tasks in requested benchmark")
+    report = {"tasks": total, "valid": valid, "invalid": bad, "missing": missing,
+              "valid_rate": round(valid/total,6),
+              "mean_patch_rgba_exact": round(sum(stats["patch_rgba_exact"])/total,6),
+              "mean_foreground_exact": round(sum(stats["foreground_exact"])/total,6),
+              "mean_alpha_iou": round(sum(stats["alpha_iou"])/total,6),
+              "outside_unchanged_rate": round(sum(stats["outside_unchanged"])/total,6),
+              "mean_action_bytes": round(sum(stats["action_bytes"])/total,1),
+              "mean_reported_output_tokens": round(sum(stats["reported_output_tokens"])/len(stats["reported_output_tokens"]),1) if stats["reported_output_tokens"] else None,
+              "policy": "Invalid and missing outputs score zero; token count is supplied by caller, never estimated from bytes"}
+    return report
