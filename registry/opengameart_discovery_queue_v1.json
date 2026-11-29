@@ -1,0 +1,956 @@
+{
+  "schema": "pixelagi-discovery-v1",
+  "source": {
+    "repo": "Tiddybub/2d-assets",
+    "revision": "e0cbe0d995554a490d4c182fe9beb8769ffbb606",
+    "readme_sha": "129b4c86ca5b8a157986eb8c1d291018b355b792"
+  },
+  "policy": "Discovery only: never ingest or train on these until per-pack original author/CC0 rights and actual PNG pixel-art validation are confirmed.",
+  "candidates": [
+    {
+      "path": "characters/oga-falling-game-sprites",
+      "genre": "characters",
+      "title": "Falling game sprites",
+      "source": "https://opengameart.org/content/falling-game-sprites",
+      "tags": [
+        "simple",
+        "bird",
+        "shiny",
+        "egg",
+        "Modern",
+        "Sprite"
+      ],
+      "review_status": "quarantined-unverified",
+      "license_claim": "upstream index says CC0; original author terms require individual verification"
+    },
+    {
+      "path": "characters/oga-falling-game-sprites-remix",
+      "genre": "characters",
+      "title": "Falling game sprites Remix",
+      "source": "https://opengameart.org/content/falling-game-sprites-remix",
+      "tags": [
+        "bird",
+        "Character",
+        "egg",
+        "shiny",
+        "simple",
+        "Modern"
+      ],
+      "review_status": "quarantined-unverified",
+      "license_claim": "upstream index says CC0; original author terms require individual verification"
+    },
+    {
+      "path": "characters/oga-ghosts",
+      "genre": "characters",
+      "title": "Ghosts",
+      "source": "https://opengameart.org/content/ghosts",
+      "tags": [
+        "Enemy",
+        "ghost",
+        "Sprite",
+        "pacman",
+        "Action",
+        "Educational"
+      ],
+      "review_status": "quarantined-unverified",
+      "license_claim": "upstream index says CC0; original author terms require individual verification"
+    },
+    {
+      "path": "characters/oga-miss-princess-animated-16x16",
+      "genre": "characters",
+      "title": "Miss Princess, animated (16x16)",
+      "source": "https://opengameart.org/content/miss-princess-animated-16x16",
+      "tags": [
+        "girl",
+        "woman",
+        "female",
+        "dress",
+        "blue",
+        "red"
+      ],
+      "review_status": "quarantined-unverified",
+      "license_claim": "upstream index says CC0; original author terms require individual verification"
+    },
+    {
+      "path": "effects/oga-bombexplosion8bit",
+      "genre": "effects",
+      "title": "bomb_explosion_8bit",
+      "source": "https://opengameart.org/content/bombexplosion8bit",
+      "tags": [
+        "8-bit",
+        "bomb",
+        "explosion",
+        "Action",
+        "RPG",
+        "Strategy"
+      ],
+      "review_status": "quarantined-unverified",
+      "license_claim": "upstream index says CC0; original author terms require individual verification"
+    },
+    {
+      "path": "effects/oga-cracked-tiles-flare-tileset",
+      "genre": "effects",
+      "title": "Cracked Tiles FLARE Tileset",
+      "source": "https://opengameart.org/content/cracked-tiles-flare-tileset",
+      "tags": [
+        "flare",
+        "cracked",
+        "explosion",
+        "Wood",
+        "burned",
+        "Action"
+      ],
+      "review_status": "quarantined-unverified",
+      "license_claim": "upstream index says CC0; original author terms require individual verification"
+    },
+    {
+      "path": "effects/oga-i-are-spaceship-16x16-space-sprites",
+      "genre": "effects",
+      "title": "I ARE SPACESHIP (16x16 space sprites)",
+      "source": "https://opengameart.org/content/i-are-spaceship-16x16-space-sprites",
+      "tags": [
+        "spaceship",
+        "star",
+        "stars",
+        "asteroid",
+        "blast",
+        "explosion"
+      ],
+      "review_status": "quarantined-unverified",
+      "license_claim": "upstream index says CC0; original author terms require individual verification"
+    },
+    {
+      "path": "fantasy/oga-plastic-isometric-stack-sprites",
+      "genre": "fantasy",
+      "title": "\"Plastic\" Isometric Stack Sprites",
+      "source": "https://opengameart.org/content/plastic-isometric-stack-sprites",
+      "tags": [
+        "Isometric",
+        "plastic",
+        "tiles",
+        "tileset",
+        "tile",
+        "Map"
+      ],
+      "review_status": "quarantined-unverified",
+      "license_claim": "upstream index says CC0; original author terms require individual verification"
+    },
+    {
+      "path": "fantasy/oga-15-minute-character-sprite",
+      "genre": "fantasy",
+      "title": "15 minute character sprite",
+      "source": "https://opengameart.org/content/15-minute-character-sprite",
+      "tags": [
+        "Weekly Challenge",
+        "Fifteen Minutes",
+        "gentleman",
+        "sidescroller",
+        "monocle",
+        "green coat"
+      ],
+      "review_status": "quarantined-unverified",
+      "license_claim": "upstream index says CC0; original author terms require individual verification"
+    },
+    {
+      "path": "fantasy/oga-16x16-tiles",
+      "genre": "fantasy",
+      "title": "16x16 Tiles",
+      "source": "https://opengameart.org/content/16x16-tiles",
+      "tags": [
+        "tiles",
+        "tile",
+        "16x16",
+        "top down",
+        "Top-down",
+        "topdown"
+      ],
+      "review_status": "quarantined-unverified",
+      "license_claim": "upstream index says CC0; original author terms require individual verification"
+    },
+    {
+      "path": "fantasy/oga-16x16-tileset-water-grass-and-sand",
+      "genre": "fantasy",
+      "title": "16x16 tileset: water, grass and sand",
+      "source": "https://opengameart.org/content/16x16-tileset-water-grass-and-sand",
+      "tags": [
+        "sand",
+        "water",
+        "grass",
+        "16x16",
+        "Terrain",
+        "tile"
+      ],
+      "review_status": "quarantined-unverified",
+      "license_claim": "upstream index says CC0; original author terms require individual verification"
+    },
+    {
+      "path": "fantasy/oga-2d-circle-graphic-desert-cliffs",
+      "genre": "fantasy",
+      "title": "2D Circle Graphic Desert Cliffs",
+      "source": "https://opengameart.org/content/2d-circle-graphic-desert-cliffs",
+      "tags": [
+        "RPG",
+        "Fantasy",
+        "Map",
+        "tileset",
+        "Pixel Art",
+        "stone"
+      ],
+      "review_status": "quarantined-unverified",
+      "license_claim": "upstream index says CC0; original author terms require individual verification"
+    },
+    {
+      "path": "fantasy/oga-2d-rpg-character-walk-spritesheet",
+      "genre": "fantasy",
+      "title": "2D RPG character walk spritesheet",
+      "source": "https://opengameart.org/content/2d-rpg-character-walk-spritesheet",
+      "tags": [
+        "RPG",
+        "Character",
+        "hero",
+        "male",
+        "knight",
+        "Sprite"
+      ],
+      "review_status": "quarantined-unverified",
+      "license_claim": "upstream index says CC0; original author terms require individual verification"
+    },
+    {
+      "path": "fantasy/oga-double-slash-animation",
+      "genre": "fantasy",
+      "title": "Double Slash Animation",
+      "source": "https://opengameart.org/content/double-slash-animation",
+      "tags": [
+        "Weekly Challenge",
+        "Get in the Game",
+        "Action",
+        "Fantasy",
+        "Other",
+        "Pixel Art"
+      ],
+      "review_status": "quarantined-unverified",
+      "license_claim": "upstream index says CC0; original author terms require individual verification"
+    },
+    {
+      "path": "fantasy/oga-flare-isometric-tiles",
+      "genre": "fantasy",
+      "title": "FLARE Isometric Tiles",
+      "source": "https://opengameart.org/content/flare-isometric-tiles",
+      "tags": [
+        "Isometric",
+        "tile",
+        "tileset",
+        "flare",
+        "crack",
+        "stone"
+      ],
+      "review_status": "quarantined-unverified",
+      "license_claim": "upstream index says CC0; original author terms require individual verification"
+    },
+    {
+      "path": "fantasy/oga-flowers-low-pixel",
+      "genre": "fantasy",
+      "title": "Flowers (low-pixel)",
+      "source": "https://opengameart.org/content/flowers-low-pixel",
+      "tags": [
+        "flower",
+        "nature",
+        "pixel",
+        "low-pixel",
+        "pink",
+        "7x15"
+      ],
+      "review_status": "quarantined-unverified",
+      "license_claim": "upstream index says CC0; original author terms require individual verification"
+    },
+    {
+      "path": "fantasy/oga-forest-tiles",
+      "genre": "fantasy",
+      "title": "Forest Tiles",
+      "source": "https://opengameart.org/content/forest-tiles",
+      "tags": [
+        "forest",
+        "Fantasy",
+        "Map Tileset",
+        "Pixel Art"
+      ],
+      "review_status": "quarantined-unverified",
+      "license_claim": "upstream index says CC0; original author terms require individual verification"
+    },
+    {
+      "path": "fantasy/oga-giraffe",
+      "genre": "fantasy",
+      "title": "Giraffe",
+      "source": "https://opengameart.org/content/giraffe",
+      "tags": [
+        "animal",
+        "pixel",
+        "monster",
+        "static",
+        "giraffe",
+        "RPG"
+      ],
+      "review_status": "quarantined-unverified",
+      "license_claim": "upstream index says CC0; original author terms require individual verification"
+    },
+    {
+      "path": "fantasy/oga-icy-tower-demon-sprites",
+      "genre": "fantasy",
+      "title": "Icy Tower Demon Sprites",
+      "source": "https://opengameart.org/content/icy-tower-demon-sprites",
+      "tags": [
+        "demon",
+        "icy tower",
+        "Fantasy",
+        "Pixel Art",
+        "Sprite"
+      ],
+      "review_status": "quarantined-unverified",
+      "license_claim": "upstream index says CC0; original author terms require individual verification"
+    },
+    {
+      "path": "fantasy/oga-icy-tower-fairy-sprites",
+      "genre": "fantasy",
+      "title": "Icy Tower Fairy Sprites",
+      "source": "https://opengameart.org/content/icy-tower-fairy-sprites",
+      "tags": [
+        "icy tower",
+        "fairy",
+        "Fantasy",
+        "Pixel Art",
+        "Sprite"
+      ],
+      "review_status": "quarantined-unverified",
+      "license_claim": "upstream index says CC0; original author terms require individual verification"
+    },
+    {
+      "path": "fantasy/oga-just-another-rpg-character-base",
+      "genre": "fantasy",
+      "title": "Just another RPG character base",
+      "source": "https://opengameart.org/content/just-another-rpg-character-base",
+      "tags": [
+        "base",
+        "RPG",
+        "Sprite"
+      ],
+      "review_status": "quarantined-unverified",
+      "license_claim": "upstream index says CC0; original author terms require individual verification"
+    },
+    {
+      "path": "fantasy/oga-pixel-art-femur",
+      "genre": "fantasy",
+      "title": "Pixel art femur",
+      "source": "https://opengameart.org/content/pixel-art-femur",
+      "tags": [
+        "bone",
+        "weapon",
+        "Weekly Challenge",
+        "Stone Age",
+        "femur",
+        "Action"
+      ],
+      "review_status": "quarantined-unverified",
+      "license_claim": "upstream index says CC0; original author terms require individual verification"
+    },
+    {
+      "path": "fantasy/oga-stone-age-sprite-set",
+      "genre": "fantasy",
+      "title": "Stone Age Sprite Set",
+      "source": "https://opengameart.org/content/stone-age-sprite-set",
+      "tags": [
+        "Weekly Challenge",
+        "Stone Age",
+        "bones",
+        "campfire",
+        "Pixel Art",
+        "Action"
+      ],
+      "review_status": "quarantined-unverified",
+      "license_claim": "upstream index says CC0; original author terms require individual verification"
+    },
+    {
+      "path": "fantasy/oga-town-tiles",
+      "genre": "fantasy",
+      "title": "Town Tiles",
+      "source": "https://opengameart.org/content/town-tiles",
+      "tags": [
+        "tiny",
+        "town",
+        "RPG",
+        "Fantasy",
+        "Map Tileset",
+        "Pixel Art"
+      ],
+      "review_status": "quarantined-unverified",
+      "license_claim": "upstream index says CC0; original author terms require individual verification"
+    },
+    {
+      "path": "misc/oga-basic-bricks",
+      "genre": "misc",
+      "title": "Basic Bricks",
+      "source": "https://opengameart.org/content/basic-bricks",
+      "tags": [
+        "bricks",
+        "Other",
+        "Map Tileset"
+      ],
+      "review_status": "quarantined-unverified",
+      "license_claim": "upstream index says CC0; original author terms require individual verification"
+    },
+    {
+      "path": "misc/oga-dr-mario-clone-sprites",
+      "genre": "misc",
+      "title": "Dr. Mario Clone Sprites",
+      "source": "https://opengameart.org/content/dr-mario-clone-sprites",
+      "tags": [
+        "Dr. Mario",
+        "Puzzle",
+        "Pixel Art",
+        "Sprite"
+      ],
+      "review_status": "quarantined-unverified",
+      "license_claim": "upstream index says CC0; original author terms require individual verification"
+    },
+    {
+      "path": "misc/oga-icy-tower-chick-sprites",
+      "genre": "misc",
+      "title": "Icy Tower Chick Sprites",
+      "source": "https://opengameart.org/content/icy-tower-chick-sprites",
+      "tags": [
+        "chick",
+        "woman",
+        "female",
+        "icy tower",
+        "Modern",
+        "Pixel Art"
+      ],
+      "review_status": "quarantined-unverified",
+      "license_claim": "upstream index says CC0; original author terms require individual verification"
+    },
+    {
+      "path": "misc/oga-microgame-pixelgraphics",
+      "genre": "misc",
+      "title": "Microgame Pixelgraphics",
+      "source": "https://opengameart.org/content/microgame-pixelgraphics",
+      "tags": [
+        "small",
+        "pixelart",
+        "monochrome",
+        "alpha channel",
+        "png",
+        "Puzzle"
+      ],
+      "review_status": "quarantined-unverified",
+      "license_claim": "upstream index says CC0; original author terms require individual verification"
+    },
+    {
+      "path": "misc/oga-mixed-162-stuff",
+      "genre": "misc",
+      "title": "mixed 16^2 stuff",
+      "source": "https://opengameart.org/content/mixed-162-stuff",
+      "tags": [
+        "small",
+        "block",
+        "mixed",
+        "Other",
+        "Pixel Art",
+        "Top-down"
+      ],
+      "review_status": "quarantined-unverified",
+      "license_claim": "upstream index says CC0; original author terms require individual verification"
+    },
+    {
+      "path": "modern-urban/oga-crimelike-furniture",
+      "genre": "modern-urban",
+      "title": "Crimelike - Furniture",
+      "source": "https://opengameart.org/content/crimelike-furniture",
+      "tags": [
+        "Modern",
+        "pixel",
+        "32x32",
+        "tile",
+        "furniture",
+        "crimelike"
+      ],
+      "review_status": "quarantined-unverified",
+      "license_claim": "upstream index says CC0; original author terms require individual verification"
+    },
+    {
+      "path": "nature/oga-man",
+      "genre": "nature",
+      "title": "Man",
+      "source": "https://opengameart.org/content/man",
+      "tags": [
+        "man",
+        "Sprite",
+        "brick",
+        "spikes",
+        "water",
+        "block"
+      ],
+      "review_status": "quarantined-unverified",
+      "license_claim": "upstream index says CC0; original author terms require individual verification"
+    },
+    {
+      "path": "sci-fi/oga-16x16-pixel-cake",
+      "genre": "sci-fi",
+      "title": "16x16 Pixel Cake",
+      "source": "https://opengameart.org/content/16x16-pixel-cake",
+      "tags": [
+        "16x16",
+        "food",
+        "cake",
+        "lie",
+        "Friday Challenge",
+        "Homage"
+      ],
+      "review_status": "quarantined-unverified",
+      "license_claim": "upstream index says CC0; original author terms require individual verification"
+    },
+    {
+      "path": "sci-fi/oga-astrominer-sprites",
+      "genre": "sci-fi",
+      "title": "Astrominer Sprites",
+      "source": "https://opengameart.org/content/astrominer-sprites",
+      "tags": [
+        "space",
+        "shooter",
+        "shmup",
+        "Sci-Fi",
+        "Pixel Art",
+        "Sprite"
+      ],
+      "review_status": "quarantined-unverified",
+      "license_claim": "upstream index says CC0; original author terms require individual verification"
+    },
+    {
+      "path": "sci-fi/oga-colorized-boss-sprites",
+      "genre": "sci-fi",
+      "title": "Colorized Boss Sprites",
+      "source": "https://opengameart.org/content/colorized-boss-sprites",
+      "tags": [
+        "boss",
+        "space",
+        "ship",
+        "spaceship",
+        "Action",
+        "Strategy"
+      ],
+      "review_status": "quarantined-unverified",
+      "license_claim": "upstream index says CC0; original author terms require individual verification"
+    },
+    {
+      "path": "sci-fi/oga-fat-side-scroller-cat",
+      "genre": "sci-fi",
+      "title": "Fat Side-scroller Cat",
+      "source": "https://opengameart.org/content/fat-side-scroller-cat",
+      "tags": [
+        "animation",
+        "Sprite",
+        "cat",
+        "cute",
+        "white",
+        "feline"
+      ],
+      "review_status": "quarantined-unverified",
+      "license_claim": "upstream index says CC0; original author terms require individual verification"
+    },
+    {
+      "path": "sci-fi/oga-get-equipped-8-bit-drum-loop",
+      "genre": "sci-fi",
+      "title": "Get Equipped (8-bit drum loop)",
+      "source": "https://opengameart.org/content/get-equipped-8-bit-drum-loop",
+      "tags": [
+        "drums",
+        "tom",
+        "mega man",
+        "Weekly Challenge",
+        "Eight Bits",
+        "Action"
+      ],
+      "review_status": "quarantined-unverified",
+      "license_claim": "upstream index says CC0; original author terms require individual verification"
+    },
+    {
+      "path": "sci-fi/oga-gradius-clone-sprites",
+      "genre": "sci-fi",
+      "title": "Gradius Clone Sprites",
+      "source": "https://opengameart.org/content/gradius-clone-sprites",
+      "tags": [
+        "shooter",
+        "Gradius",
+        "shmup",
+        "Action",
+        "Sci-Fi",
+        "pixelart"
+      ],
+      "review_status": "quarantined-unverified",
+      "license_claim": "upstream index says CC0; original author terms require individual verification"
+    },
+    {
+      "path": "sci-fi/oga-gunloop-8bit",
+      "genre": "sci-fi",
+      "title": "gunloop 8bit",
+      "source": "https://opengameart.org/content/gunloop-8bit",
+      "tags": [
+        "gun",
+        "loop",
+        "8-bit",
+        "shoot",
+        "Action",
+        "Strategy"
+      ],
+      "review_status": "quarantined-unverified",
+      "license_claim": "upstream index says CC0; original author terms require individual verification"
+    },
+    {
+      "path": "sci-fi/oga-guy-and-robots",
+      "genre": "sci-fi",
+      "title": "Guy and robots",
+      "source": "https://opengameart.org/content/guy-and-robots",
+      "tags": [
+        "Sprite",
+        "robot",
+        "walking",
+        "arcade",
+        "Action",
+        "Educational"
+      ],
+      "review_status": "quarantined-unverified",
+      "license_claim": "upstream index says CC0; original author terms require individual verification"
+    },
+    {
+      "path": "sci-fi/oga-old-frogatto-tile-art",
+      "genre": "sci-fi",
+      "title": "old frogatto tile art",
+      "source": "https://opengameart.org/content/old-frogatto-tile-art",
+      "tags": [
+        "Platformer",
+        "pixel",
+        "tiles",
+        "tree",
+        "entrance",
+        "cave"
+      ],
+      "review_status": "quarantined-unverified",
+      "license_claim": "upstream index says CC0; original author terms require individual verification"
+    },
+    {
+      "path": "sci-fi/oga-rocket-fly-8-bit",
+      "genre": "sci-fi",
+      "title": "Rocket Fly By (8-bit)",
+      "source": "https://opengameart.org/content/rocket-fly-8-bit",
+      "tags": [
+        "rocket",
+        "flyby",
+        "fly by",
+        "propulsion",
+        "Weekly Challenge",
+        "Eight Bits"
+      ],
+      "review_status": "quarantined-unverified",
+      "license_claim": "upstream index says CC0; original author terms require individual verification"
+    },
+    {
+      "path": "sci-fi/oga-smart-bomb",
+      "genre": "sci-fi",
+      "title": "Smart Bomb",
+      "source": "https://opengameart.org/content/smart-bomb",
+      "tags": [
+        "smart bomb",
+        "Action",
+        "Sci-Fi",
+        "Sprite",
+        "Enemy"
+      ],
+      "review_status": "quarantined-unverified",
+      "license_claim": "upstream index says CC0; original author terms require individual verification"
+    },
+    {
+      "path": "sci-fi/oga-space-ship-sprite-sheet",
+      "genre": "sci-fi",
+      "title": "Space ship sprite sheet.",
+      "source": "https://opengameart.org/content/space-ship-sprite-sheet",
+      "tags": [
+        "spaceship",
+        "Sci-Fi",
+        "ship",
+        "space",
+        "space ship",
+        "gimp"
+      ],
+      "review_status": "quarantined-unverified",
+      "license_claim": "upstream index says CC0; original author terms require individual verification"
+    },
+    {
+      "path": "sci-fi/oga-spaceship-set-32x32px",
+      "genre": "sci-fi",
+      "title": "Spaceship set 32x32px",
+      "source": "https://opengameart.org/content/spaceship-set-32x32px",
+      "tags": [
+        "Weekly Challenge",
+        "spaceship",
+        "pixel",
+        "shooter",
+        "Flight",
+        "32x32"
+      ],
+      "review_status": "quarantined-unverified",
+      "license_claim": "upstream index says CC0; original author terms require individual verification"
+    },
+    {
+      "path": "sci-fi/oga-spoof-pixel-ships",
+      "genre": "sci-fi",
+      "title": "Spoof Pixel Ships",
+      "source": "https://opengameart.org/content/spoof-pixel-ships",
+      "tags": [
+        "spoof",
+        "pixel",
+        "spaceship",
+        "Action",
+        "Sci-Fi",
+        "Raster Art"
+      ],
+      "review_status": "quarantined-unverified",
+      "license_claim": "upstream index says CC0; original author terms require individual verification"
+    },
+    {
+      "path": "sci-fi/oga-spoof-pixel-ships-jungle-enemies",
+      "genre": "sci-fi",
+      "title": "Spoof Pixel Ships Jungle Enemies",
+      "source": "https://opengameart.org/content/spoof-pixel-ships-jungle-enemies",
+      "tags": [
+        "Action",
+        "Sci-Fi",
+        "Other",
+        "Pixel Art",
+        "Sprite",
+        "Enemy"
+      ],
+      "review_status": "quarantined-unverified",
+      "license_claim": "upstream index says CC0; original author terms require individual verification"
+    },
+    {
+      "path": "sci-fi/oga-star",
+      "genre": "sci-fi",
+      "title": "Star",
+      "source": "https://opengameart.org/content/star",
+      "tags": [
+        "Friday Challenge",
+        "To The Stars",
+        "Strategy",
+        "Kids",
+        "Sci-Fi",
+        "Sprite"
+      ],
+      "review_status": "quarantined-unverified",
+      "license_claim": "upstream index says CC0; original author terms require individual verification"
+    },
+    {
+      "path": "sci-fi/oga-top-down-space-fighter-sprite",
+      "genre": "sci-fi",
+      "title": "Top-down space fighter sprite",
+      "source": "https://opengameart.org/content/top-down-space-fighter-sprite",
+      "tags": [
+        "Sci-Fi",
+        "Sprite",
+        "Vehicle",
+        "Top-down"
+      ],
+      "review_status": "quarantined-unverified",
+      "license_claim": "upstream index says CC0; original author terms require individual verification"
+    },
+    {
+      "path": "tiles-terrain/oga-isoball-project-tiles",
+      "genre": "tiles-terrain",
+      "title": "IsoBall Project Tiles",
+      "source": "https://opengameart.org/content/isoball-project-tiles",
+      "tags": [
+        "pixelart",
+        "tiles",
+        "Isometric",
+        "ball",
+        ".png",
+        "Isometric"
+      ],
+      "review_status": "quarantined-unverified",
+      "license_claim": "upstream index says CC0; original author terms require individual verification"
+    },
+    {
+      "path": "ui/oga-16x16-rpg-items",
+      "genre": "ui",
+      "title": "16x16 RPG items",
+      "source": "https://opengameart.org/content/16x16-rpg-items",
+      "tags": [
+        "RPG",
+        "items",
+        "inventory",
+        "RPG",
+        "Fantasy",
+        "Historical"
+      ],
+      "review_status": "quarantined-unverified",
+      "license_claim": "upstream index says CC0; original author terms require individual verification"
+    },
+    {
+      "path": "ui/oga-modified-32x32-treasure-chest",
+      "genre": "ui",
+      "title": "Modified 32x32 Treasure chest",
+      "source": "https://opengameart.org/content/modified-32x32-treasure-chest",
+      "tags": [
+        "chest",
+        "treasure chest",
+        "32x32",
+        "Action",
+        "Puzzle",
+        "RPG"
+      ],
+      "review_status": "quarantined-unverified",
+      "license_claim": "upstream index says CC0; original author terms require individual verification"
+    },
+    {
+      "path": "ui/oga-pixelart-menu-naturery-hand-shooting-some-green-stuff",
+      "genre": "ui",
+      "title": "Pixelart menu with a naturery hand shooting some green stuff",
+      "source": "https://opengameart.org/content/pixelart-menu-naturery-hand-shooting-some-green-stuff",
+      "tags": [
+        "Friday Challenge",
+        "interface",
+        "Touch of Nature",
+        "Fantasy",
+        "Other",
+        "Pixel Art"
+      ],
+      "review_status": "quarantined-unverified",
+      "license_claim": "upstream index says CC0; original author terms require individual verification"
+    },
+    {
+      "path": "ui/oga-rpg-item-set",
+      "genre": "ui",
+      "title": "RPG item set",
+      "source": "https://opengameart.org/content/rpg-item-set",
+      "tags": [
+        "RPG",
+        "Item",
+        "decor",
+        "pixel",
+        "RPG",
+        "Fantasy"
+      ],
+      "review_status": "quarantined-unverified",
+      "license_claim": "upstream index says CC0; original author terms require individual verification"
+    },
+    {
+      "path": "ui/oga-rpg-sheet",
+      "genre": "ui",
+      "title": "RPG Sheet",
+      "source": "https://opengameart.org/content/rpg-sheet",
+      "tags": [
+        "RPG",
+        "tile",
+        "tileset",
+        "magic",
+        "Icon",
+        "cursor"
+      ],
+      "review_status": "quarantined-unverified",
+      "license_claim": "upstream index says CC0; original author terms require individual verification"
+    },
+    {
+      "path": "ui/oga-simple-light-graysacle-cursors-16x16",
+      "genre": "ui",
+      "title": "simple light graysacle cursors (16x16)",
+      "source": "https://opengameart.org/content/simple-light-graysacle-cursors-16x16",
+      "tags": [
+        "Icon",
+        "arrow",
+        "simple",
+        "low-pixel",
+        "ui",
+        "gui"
+      ],
+      "review_status": "quarantined-unverified",
+      "license_claim": "upstream index says CC0; original author terms require individual verification"
+    },
+    {
+      "path": "ui/oga-sword-and-shield-16x16",
+      "genre": "ui",
+      "title": "Sword and shield (16x16)",
+      "source": "https://opengameart.org/content/sword-and-shield-16x16",
+      "tags": [
+        "Icon",
+        "arrow",
+        "simple",
+        "low-pixel",
+        "ui",
+        "gui"
+      ],
+      "review_status": "quarantined-unverified",
+      "license_claim": "upstream index says CC0; original author terms require individual verification"
+    },
+    {
+      "path": "ui/oga-treasure-chests-32x32-and-16x16",
+      "genre": "ui",
+      "title": "Treasure chests, 32x32 and 16x16",
+      "source": "https://opengameart.org/content/treasure-chests-32x32-and-16x16",
+      "tags": [
+        "16x16",
+        "32x32",
+        "chest",
+        "treasure chest",
+        "Wood",
+        "metal"
+      ],
+      "review_status": "quarantined-unverified",
+      "license_claim": "upstream index says CC0; original author terms require individual verification"
+    },
+    {
+      "path": "vehicles/oga-additional-skins-for-the-cartoony-helicopter",
+      "genre": "vehicles",
+      "title": "Additional skins for the cartoony helicopter",
+      "source": "https://opengameart.org/content/additional-skins-for-the-cartoony-helicopter",
+      "tags": [
+        "helicopter",
+        "cute",
+        "cartoon",
+        "Sprite",
+        "Action",
+        "Puzzle"
+      ],
+      "review_status": "quarantined-unverified",
+      "license_claim": "upstream index says CC0; original author terms require individual verification"
+    },
+    {
+      "path": "vehicles/oga-tileset-and-assets-for-a-scorched-earth-type-game",
+      "genre": "vehicles",
+      "title": "Tileset and assets for a Scorched Earth type game",
+      "source": "https://opengameart.org/content/tileset-and-assets-for-a-scorched-earth-type-game",
+      "tags": [
+        "side view",
+        "tileset",
+        "tank",
+        "background",
+        "mountain",
+        "pixel"
+      ],
+      "review_status": "quarantined-unverified",
+      "license_claim": "upstream index says CC0; original author terms require individual verification"
+    },
+    {
+      "path": "vehicles/oga-wittle-tank-soldier-and-plane",
+      "genre": "vehicles",
+      "title": "wittle tank, soldier and plane",
+      "source": "https://opengameart.org/content/wittle-tank-soldier-and-plane",
+      "tags": [
+        "Sprite",
+        "unit",
+        "low-pixel",
+        "small",
+        "micro",
+        "microscopic"
+      ],
+      "review_status": "quarantined-unverified",
+      "license_claim": "upstream index says CC0; original author terms require individual verification"
+    }
+  ]
+}
