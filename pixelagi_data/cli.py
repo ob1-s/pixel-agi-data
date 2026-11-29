@@ -16,6 +16,7 @@ def main(argv=None):
     sub = parser.add_subparsers(dest="command", required=True)
     sub.add_parser("index-examples")
     ingest = sub.add_parser("ingest-duelyst")
+    ingest.add_argument("--catalog", type=Path, default=Path("registry/duelyst_seed_v0.json"))
     ingest.add_argument("--max-units", type=int, default=32)
     ingest.add_argument("--per-action", type=int, default=2)
     ingest.add_argument("--max-per-unit", type=int, default=8)
@@ -44,7 +45,7 @@ def main(argv=None):
     if args.command == "index-examples":
         result = index_examples(root)
     elif args.command == "ingest-duelyst":
-        result = build_duelyst(root, root / "registry" / "duelyst_seed_v0.json",
+        result = build_duelyst(root, root / args.catalog,
                                max_units=args.max_units, per_action=args.per_action,
                                max_per_unit=args.max_per_unit)
     elif args.command == "make-tasks":
