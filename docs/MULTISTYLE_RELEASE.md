@@ -48,3 +48,20 @@ pixelagi-data inspect-vlm --tasks data/multistyle/sft/val-00000.jsonl
 ```
 
 Future releases need: artist/style quality curation, separate studio-level benchmarks, exact and perceptual de-dup across all previous corpora, caption/ambience annotations with source provenance, curated complex scenes and animation consistency, and an SFT learning curve on the same fixed test sets.
+
+
+## Structure-aware SFT refresh (sampler v3; November 29, 2026)
+
+[Successful build #46220854875](https://github.com/ob1-s/pixel-agi-data/actions/runs/46220854875) generated **31,033** synthetic training/benchmark tasks from the same 1,575 source images and 12 artists:
+
+| Split | SFT tasks | Distinct source images used |
+|---|---:|---:|
+| Train | 21,828 | 1,104 |
+| Validation | 6,267 | 315 |
+| Test | 2,938 | 150 |
+
+The updated sampler chooses local pixel-color transitions rather than predominantly opaque foreground. On the first 500 fixed-seed GrafxKid validation tasks, multi-color targets increased from **74.2%** to **99.0%**, and mean local edge fraction rose from **24.6%** to **32.2%**. The no-op exact-pixel baseline **rose** from 29.9% to 36.2%; do not misrepresent the new distribution as a no-op accuracy improvement. This is a task-information change, not model performance.
+
+The new **recommended artifact** is `pixelagi-multistyle-cc0-expanded` on build #46220854875; the earlier 31,200-task release remains reproducible as build #46220305647. Both artifacts have temporary Actions retention; source assets are re-downloadable from the pinned original revision.
+
+Two attempted packs were quarantined for unavailable local license evidence, and another produced no usable images. Automated dHash finds possible cross-artist near-matches on simple monochrome shapes; these require manual triage before any strong perceptual-leakage claim. Actual artist holdouts and exact RGBA cross-split hashes remain clean.
