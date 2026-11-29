@@ -24,6 +24,19 @@ def _context_box(image: Image.Image, bbox, margin: int):
             min(image.width,x1+margin),min(image.height,y1+margin))
 
 
+def _composite_checker(image: Image.Image, cell=4) -> Image.Image:
+    """Expose alpha to RGB-only VLM processors on a quiet pixel checkerboard."""
+    image=normalize_transparency(image)
+    back=Image.new('RGBA', image.size, '#e4e9f0ff')
+    pix=back.load()
+    for y in range(image.height):
+        for x in range(image.width):
+            if (x//cell+y//cell)%2:
+                pix[x,y]=(193,201,214,255)
+    back.alpha_composite(image)
+    return back.convert('RGB')
+
+
 def _nearest_zoom(image: Image.Image, min_side=256, max_zoom=8):
     if min_side < 1 or max_zoom < 1:
         raise ValueError('positive image zoom required')
@@ -46,8 +59,8 @@ def model_input(root: Path, record: dict, *, objective='reference_copy', margin=
     source=normalize_transparency(Image.open(root / record['source_image']))
     crop=_context_box(source, record['bbox'], margin)
     damaged=render_input(root,record)
-    ref=_nearest_zoom(source.crop(crop),min_crop_side,max_zoom)
-    observed=_nearest_zoom(damaged.crop(crop),min_crop_side,max_zoom)
+    ref=_nearest_zoom(_composite_checker(source.crop(crop)),min_crop_side,max_zoom)
+    observed=_nearest_zoom(_composite_checker(damaged.crop(crop)),min_crop_side,max_zoom)
     x0,y0,x1,y1=map(int,record['bbox'])
     common=(f'Canvas {source.width}x{source.height}. Target patch ({x0},{y0}) '
             f'to ({x1},{y1}), width {x1-x0}, height {y1-y0}. '
@@ -73,12 +86,15 @@ def chat_sft_example(root: Path, record: dict, *, objective='reference_copy'):
     grid strings in a user turn. This is an *in-memory* example.
     """
     d=model_input(root,record,objective=objective)
+    # TRL vision dataset convention: image placeholders in `messages`, with
+    # actual PIL pixels in a parallel top-level `images` list. Do not embed PIL
+    # objects inside `messages[*].content`.
     content=[{'type':'text','text':d['text']}]
-    content.extend({'type':'image','image':im} for im in d['images'])
+    content.extend({'type':'image'} for _ in d['images'])
     return {'messages':[
         {'role':'user','content':content},
         {'role':'assistant','content':[{'type':'text','text':json.dumps(record['assistant'],separators=(',',':'))}]}
-    ], 'task_id':record['id'], 'objective':objective}
+    ], 'images':d['images'], 'task_id':record['id'], 'objective':objective}
 
 
 def sample_visual(root:Path, record:dict, out:Path, *,objective='reference_copy'):
@@ -90,7 +106,7 @@ def sample_visual(root:Path, record:dict, out:Path, *,objective='reference_copy'
     panel=Image.new('RGBA',(w,h),'#263041')
     x=0
     for im in ims:
-        panel.paste(im,(x,0),im)
+        panel.paste(im,(x,0))
         x+=im.width+8
     out=Path(out);out.parent.mkdir(parents=True,exist_ok=True)
     panel.save(out)

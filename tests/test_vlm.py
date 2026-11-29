@@ -42,6 +42,9 @@ class VLMAdapterTests(unittest.TestCase):
         msgs=sample['messages']
         self.assertEqual([m['role'] for m in msgs],['user','assistant'])
         self.assertEqual(len([x for x in msgs[0]['content'] if x['type']=='image']),2)
+        self.assertEqual(len(sample['images']),2)
+        self.assertEqual(sample['images'][0].mode,'RGB')
+        self.assertEqual(msgs[0]['content'][1],{'type':'image'})
         target=json.loads(msgs[1]['content'][0]['text'])
         self.assertEqual(target,self.record['assistant'])
         self.assertNotIn(json.dumps(self.record['assistant']),msgs[0]['content'][0]['text'])
@@ -53,6 +56,13 @@ class VLMAdapterTests(unittest.TestCase):
         zoom=ref.width//w
         self.assertGreater(zoom,1)
         self.assertEqual(ref.getpixel((0,0)),ref.getpixel((zoom-1,zoom-1)))
+
+    def test_alpha_is_visible_to_rgb_vision_encoder(self):
+        v=model_input(self.root,self.record)
+        self.assertEqual(v['images'][0].mode,'RGB')
+        # Image A contains visible red/blue sprite pixels; image B has a
+        # transparent damaged patch shown as a light checkerboard, not opaque white.
+        self.assertNotEqual(v['images'][0].tobytes(),v['images'][1].tobytes())
 
     def test_preview(self):
         out=self.root/'sample.png'

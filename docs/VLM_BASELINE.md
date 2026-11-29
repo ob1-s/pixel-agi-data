@@ -4,14 +4,14 @@ The first SFT is deliberately narrow: given a **reference crop** and a **damaged
 
 ## Example format
 
-- User image 1: clean CC0 reference crop (only for `reference_copy`).
+- User image 1: clean CC0 reference crop (only for `reference_copy`), composited onto an explicit checkerboard so alpha is visible to RGB-only encoders.
 - User image 2: damaged canvas crop, same coordinates.
 - User text: canvas dimensions, target bbox in global pixel coordinates, crop bbox, one JSON action constraint.
 - Assistant text: `{ "tool": "tile", "x": ..., "y": ..., "colors": [...], "symbol_width": ..., "rows": [...] }`.
 
 For `unguided_restore`, the user sees **only** the damaged crop. Its exact target is not uniquely inferable after erasing or recoloring. Track it as an *ambiguous image completion* benchmark and supplement exact-match scores with perceptual and human ratings; never compare it naively against `reference_copy`.
 
-The vision exporter lives in `pixelagi_data.vlm.chat_sft_example(root, task, objective='reference_copy')`, returning an in-memory record with PIL images in standard `messages` content. It is **not** a text-only JSONL corpus: passing only the target JSON records to an SFT trainer would be information leakage / target memorization rather than vision grounding.
+The vision exporter lives in `pixelagi_data.vlm.chat_sft_example(root, task, objective='reference_copy')`, returning an in-memory record with image markers in `messages` and a separate `images: [PIL.Image,...]` column. This is the convention documented for TRL conversational VLM datasets. It is **not** a text-only JSONL corpus: passing only the target JSON records to an SFT trainer would be information leakage / target memorization rather than vision grounding.
 
 ```python
 from pixelagi_data.core import jsonl_read
@@ -52,3 +52,7 @@ Do not report the oracle as a model. Keep source artwork out of the user text ex
 ## Information-dense patches (sampler v3)
 
 Alpha occupancy alone treats an entirely opaque, flat-color sky as maximally informative. The sampler now uses deterministic color-transition anchors 80% of the time, plus a small uniform sampling allowance (roughly 10% of candidate flat patches). It detects genuine local pixel edges even if all alpha values are 255. On the initial 500-example validation slice of the 1,575-image corpus, the fraction of multi-color target patches rose from **74.2% to 99.0%**; the average fraction of local edge pixels rose from **24.6% to 32.2%**. These are *task selection* metrics, not model performance. The ordinary no-op exact-match baseline actually rose from 29.9% to 36.2%, so **do not claim** the new sampler improved that metric. Regenerate the complete SFT release to publish v3 counts.
+
+## TRL compatibility
+
+Hugging Face TRL's documented VLM dataset format requires top-level `images` (a list of PIL images) alongside conversational `messages` containing `{"type":"image"}` placeholders, **not** embedded PIL objects within the message content. `chat_sft_example` follows this convention. Use `SFTConfig(max_length=None)` to avoid truncating image tokens. This adapter is offline-unit-tested; the Qwen/GPU trainer itself has not yet been executed.
