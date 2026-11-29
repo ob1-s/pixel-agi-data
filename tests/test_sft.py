@@ -1,9 +1,10 @@
 import tempfile
+import random
 import unittest
 import json
 from pathlib import Path
 from PIL import Image
-from pixelagi_data.sft import build_sft, decode_palette_rows, palette_rows, render_input, materialize_view
+from pixelagi_data.sft import build_sft, decode_palette_rows, palette_rows, render_input, materialize_view, OccupancySampler
 from pixelagi_data.bench import baseline_report, score_prediction, apply_tile, evaluate_predictions
 from pixelagi_data.core import jsonl_read, normalize_transparency
 from pixelagi_data.ingest import index_examples
@@ -11,6 +12,16 @@ from pixelagi_data.ingest import index_examples
 ROOT=Path(__file__).resolve().parents[1]
 
 class SFTTests(unittest.TestCase):
+    def test_occupancy_sampler_avoids_blank_supervision(self):
+        image=normalize_transparency(Image.open(ROOT/'examples/references/duelyst_boss_andromeda_idle_000.png'))
+        sampler=OccupancySampler(image)
+        rng=random.Random(123)
+        for patch in (4,8,16):
+            for _ in range(20):
+                box=sampler.choose(patch,rng)
+                self.assertIsNotNone(box)
+                self.assertGreaterEqual(sampler.density(box[0],box[1],patch),max(2,int(.12*patch*patch)))
+
     def test_tile_lossless(self):
         image=normalize_transparency(Image.open(ROOT/'examples/references/duelyst_boss_andromeda_idle_000.png'))
         for box in ((30,30,46,46),(0,0,16,16),(35,45,51,61)):
