@@ -4,6 +4,8 @@
 
 Goal: train/evaluate small vision-language models that choose where/how to edit an exact RGBA or palette-indexed raster canvas with short actions. **No SVG, no Aseprite clone, no model dependencies, no pseudo-human drawing trajectories.**
 
+> **Research training gate (Nov 2026):** GPU training is not yet benchmark-qualified. Read the [evidence-based SFT protocol](docs/TRAINING_PROTOCOL_2026-11.md) and [blocking preflight issue](https://github.com/ob1-s/pixel-agi-data/issues/1). The prototype trainer requires an explicit unvalidated-smoke acknowledgment and must not be treated as a tuned recipe.
+
 ## What exists today (v0.1)
 
 - **5 real, verified CC0 example PNGs:** 1 complex Duelyst character frame (100×100) + 4 Kenney sprites (18×18 / 24×24), all with per-file source records and checksums.
