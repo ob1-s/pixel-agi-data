@@ -64,4 +64,20 @@ class VLMAdapterTests(unittest.TestCase):
         self.record['bbox']=[30,30,40,40]
         with self.assertRaises(ValueError):model_input(self.root,self.record)
 
+
+class VisualSignalTests(unittest.TestCase):
+    def test_opaque_scene_sampler_prefers_actual_structure(self):
+        from pixelagi_data.sft import OccupancySampler
+        import random
+        im=Image.new('RGBA',(128,128),'#ededeeff')
+        im.paste('#343d52ff',(30,30,100,100))
+        im.paste('#da7b20ff',(45,45,85,85))
+        sampler=OccupancySampler(im)
+        rng=random.Random(45)
+        boxes=[sampler.choose(16,rng) for _ in range(400)]
+        interesting=sum(bool(h is None or len(h)>1) for b in boxes
+                        for h in [im.crop(b).getcolors(maxcolors=2)])
+        self.assertGreater(interesting,300)
+
 if __name__=='__main__':unittest.main()
+

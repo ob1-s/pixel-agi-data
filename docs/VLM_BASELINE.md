@@ -48,3 +48,7 @@ Do not report the oracle as a model. Keep source artwork out of the user text ex
 - Unverified LFS packs and restricted-license material must never be used.
 - We have **not trained a Qwen model** in this repo and do not claim these hyperparameters or datasets guarantee performance.
 - A compact exact palette tile is a copying strategy, not necessarily a short *generative program*. Later benchmarks must test hierarchical selective edits and novel compositions.
+
+## Information-dense patches (sampler v3)
+
+Alpha occupancy alone treats an entirely opaque, flat-color sky as maximally informative. The sampler now uses deterministic color-transition anchors 80% of the time, plus a small uniform sampling allowance (roughly 10% of candidate flat patches). It detects genuine local pixel edges even if all alpha values are 255. On the initial 500-example validation slice of the 1,575-image corpus, the fraction of multi-color target patches rose from **74.2% to 99.0%**; the average fraction of local edge pixels rose from **24.6% to 32.2%**. These are *task selection* metrics, not model performance. The ordinary no-op exact-match baseline actually rose from 29.9% to 36.2%, so **do not claim** the new sampler improved that metric. Regenerate the complete SFT release to publish v3 counts.

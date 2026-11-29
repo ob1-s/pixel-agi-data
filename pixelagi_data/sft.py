@@ -70,6 +70,19 @@ class OccupancySampler:
         alpha = image.getchannel("A")
         raw = alpha.tobytes()
         self.occupied = [(i % self.width, i // self.width) for i,a in enumerate(raw) if a]
+        # Opaque scene backgrounds can have alpha=255 everywhere. Pure alpha
+        # sampling disproportionately chooses blank skies/walls. Prefer local
+        # boundaries and color transitions for most patch placements.
+        rgba = image.convert('RGBA').tobytes()
+        self.edges = []
+        w=self.width
+        for y in range(1, self.height, 2):
+            for x in range(1, self.width, 2):
+                i=(y*w+x)*4
+                if not rgba[i+3]:
+                    continue
+                if rgba[i:i+4] != rgba[i-4:i] or rgba[i:i+4] != rgba[i-w*4:i-w*4+4]:
+                    self.edges.append((x,y))
         stride = self.width + 1
         self.prefix = [0] * (stride * (self.height + 1))
         for y in range(self.height):
@@ -90,7 +103,8 @@ class OccupancySampler:
         threshold = max(2, math.ceil(.25 * size * size))
         best = (0, None)
         for _ in range(32):
-            cx,cy = self.occupied[rng.randrange(len(self.occupied))]
+            anchors = self.edges if self.edges and rng.random() < .8 else self.occupied
+            cx,cy = anchors[rng.randrange(len(anchors))]
             x = max(0, min(self.width-size, cx-rng.randrange(size)))
             y = max(0, min(self.height-size, cy-rng.randrange(size)))
             count = self.density(x,y,size)
@@ -194,6 +208,12 @@ def build_sft(root: Path, manifest: Path, out: Path, *, per_image: int = 16,
                 seen.add(key)
                 salt = rng.getrandbits(32)
                 region = image.crop(bbox)
+                # Keep a small number of simple flat-fill tasks, but avoid a
+                # corpus dominated by uninformative opaque background patches.
+                short_histogram = region.getcolors(maxcolors=2)
+                if short_histogram is not None and len(short_histogram) == 1:
+                    if rng.random() < .9:
+                        continue
                 corrupted = damage(image, bbox, mode, salt)
                 if corrupted.crop(bbox).tobytes() == region.tobytes():
                     continue

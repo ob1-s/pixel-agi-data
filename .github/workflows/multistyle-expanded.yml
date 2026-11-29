@@ -51,7 +51,7 @@ jobs:
         run: |
           pixelagi-data ingest-multistyle --source-root "$RUNNER_TEMP/cc0-originals" --max-images-per-pack 80
           pixelagi-data audit-multistyle
-      - name: Export train and frozen cross-artist benchmark samples
+      - name: Export structure-aware train and frozen cross-artist benchmark samples (sampler v3)
         run: |
           pixelagi-data make-sft --manifest data/multistyle/manifest.jsonl --output data/multistyle/sft --split train --per-image 20 --shard-size 10000
           pixelagi-data make-sft --manifest data/multistyle/manifest.jsonl --output data/multistyle/sft --split val --per-image 20 --shard-size 10000
