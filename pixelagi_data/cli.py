@@ -10,6 +10,7 @@ from .curriculum import make_tasks
 from .preview import contact_sheet
 from .sft import build_sft, materialize_view
 from .bench import baseline_report, evaluate_predictions
+from .vlm import sample_visual
 
 
 def main(argv=None):
@@ -48,6 +49,11 @@ def main(argv=None):
     model.add_argument("--tasks", type=Path, required=True)
     model.add_argument("--predictions", type=Path, required=True)
     model.add_argument("--maximum", type=int, default=None)
+    example = sub.add_parser("inspect-vlm")
+    example.add_argument("--tasks", type=Path, default=Path("data/sft/val-00000.jsonl"))
+    example.add_argument("--index", type=int, default=0)
+    example.add_argument("--objective", choices=("reference_copy", "unguided_restore"), default="reference_copy")
+    example.add_argument("--output", type=Path, default=Path("data/vlm-reference-preview.png"))
     sheet = sub.add_parser("preview")
     sheet.add_argument("--manifest", type=Path, default=Path("examples/manifest.jsonl"))
     sheet.add_argument("--output", type=Path, default=Path("examples/preview/contact.png"))
@@ -82,6 +88,10 @@ def main(argv=None):
         result = baseline_report(root, (root / args.tasks).resolve())
     elif args.command == "eval-predictions":
         result = evaluate_predictions(root, (root / args.tasks).resolve(), (root / args.predictions).resolve(), maximum=args.maximum)
+    elif args.command == "inspect-vlm":
+        from .core import jsonl_read
+        all_tasks = jsonl_read((root / args.tasks).resolve())
+        result = sample_visual(root, all_tasks[args.index], (root / args.output).resolve(), objective=args.objective)
     else:
         manifest = (root / args.manifest).resolve()
         target = (root / args.output).resolve()

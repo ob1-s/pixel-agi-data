@@ -111,3 +111,7 @@ pixelagi-data audit-multistyle
 ```
 
 **Do not label this as 10 million independently created examples.** We target 10M supervised *edit tasks* over a large, deduplicated, permissioned source-art corpus, with independent artist and concept holdouts. A baseline model still needs to be trained; no SFT improvement is claimed.
+
+## Multi-artist real-art expanded release (Nov 29, 2026)
+
+The new pinned CC0-only collector produced **1,575 distinct images from 12 creators and 31,200 synthetic patch-repair tasks** (37 of 40 packs yielded qualifying images) with creator-held-out validation and test. This is a successful engineering release, **not** evidence of pixel-art generation quality or trained-model performance. See [release audit](docs/MULTISTYLE_RELEASE.md) and [vision-to-action SFT baseline](docs/VLM_BASELINE.md).
