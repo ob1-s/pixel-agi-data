@@ -1,0 +1,47 @@
+name: Pixel-AGI 128-unit data pilot
+on:
+  push:
+    paths:
+      - '.github/workflows/ingest-pilot-128.yml'
+  workflow_dispatch:
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Install environment
+        run: python -m pip install -e .
+      - name: Collect original human-made frames, pinned source
+        run: pixelagi-data ingest-duelyst --catalog registry/duelyst_catalog_v1.json --max-units 128 --per-action 2 --max-per-unit 8
+      - name: Build image-conditioned SFT data (no duplicated image storage)
+        run: |
+          pixelagi-data make-sft --manifest data/manifest.jsonl --split train --per-image 16 --shard-size 10000
+          pixelagi-data make-sft --manifest data/manifest.jsonl --split val --per-image 16 --shard-size 10000
+          pixelagi-data make-sft --manifest data/manifest.jsonl --split test --per-image 16 --shard-size 10000
+          pixelagi-data preview --manifest data/manifest.jsonl --output data/contact.png --max-items 64
+      - name: Validate corpus and evaluate baselines
+        run: |
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          m=[json.loads(line) for line in Path('data/manifest.jsonl').read_text().splitlines()]
+          report=json.loads(Path('data/ingestion_report.json').read_text())
+          groups=set(v['unit_id'] for v in m)
+          assert len(groups)>=64,(len(groups),report['failures'][:10])
+          assert len(m)>=200,len(m)
+          print(json.dumps({'units':len(groups),'frames':len(m),'failures':len(report['failures']),'split':report['groups_per_split']},indent=2))
+          PY
+          if [ -f data/sft/val-00000.jsonl ]; then pixelagi-data baseline-bench --tasks data/sft/val-00000.jsonl; fi
+          if [ -f data/sft/test-00000.jsonl ]; then pixelagi-data baseline-bench --tasks data/sft/test-00000.jsonl; fi
+      - uses: actions/upload-artifact@v4
+        with:
+          name: pixelagi-128-human-art-pilot
+          path: data/
+          if-no-files-found: error
+          retention-days: 30
